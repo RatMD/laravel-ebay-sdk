@@ -172,12 +172,14 @@ class OAuthAuthentication implements Authentication
 
     /**
      *
+     * @param null|string $scope
      * @return string
      */
-    public function getClientCredentialsToken(): string
+    public function getClientCredentialsToken(?string $scope = null): string
     {
-        if ($this->environment->caching && Cache::has($this->getClientCredentialsCacheKey())) {
-            return Cache::get($this->getClientCredentialsCacheKey());
+        $key = $this->getClientCredentialsCacheKey() . ($scope ? ':' . hash('sha256', $scope) : '');
+        if ($this->environment->caching && Cache::has($key)) {
+            return Cache::get($key);
         }
 
         // Request credentials token
@@ -189,7 +191,7 @@ class OAuthAuthentication implements Authentication
             ],
             'form_params' => [
                 'grant_type'    => 'client_credentials',
-                'scope'         => implode(' ', $this->environment->credentialScopes),
+                'scope'         => $scope ?? implode(' ', $this->environment->credentialScopes),
             ],
         ]);
 
@@ -215,7 +217,7 @@ class OAuthAuthentication implements Authentication
         // Cache & Return
         if ($this->environment->caching && !empty($data['expires_in'])) {
             $until = now()->addSeconds($data['expires_in'] - 120);
-            Cache::put($this->getClientCredentialsCacheKey(), $token, $until);
+            Cache::put($key, $token, $until);
         }
         return $token;
     }

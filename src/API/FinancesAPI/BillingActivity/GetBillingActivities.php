@@ -4,6 +4,7 @@ namespace Rat\eBaySDK\API\FinancesAPI\BillingActivity;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
+use Rat\eBaySDK\Enums\ApiHost;
 use Rat\eBaySDK\Enums\HTTPMethod;
 use Rat\eBaySDK\Support\FilterQuery;
 
@@ -16,10 +17,10 @@ class GetBillingActivities implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
-    public const PATH = '/sell/account/v1/billing_activity';
+    public const PATH = '/sell/finances/v1/billing_activity';
 
     /**
      * Create a new instance.
@@ -63,5 +64,13 @@ class GetBillingActivities implements BaseAPIRequest
             'limit'     => $this->limit,
             'offset'    => $this->offset,
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function base(string $environment): ?string
+    {
+        return ApiHost::DEFAULT->url($environment);
     }
 }

@@ -15,7 +15,7 @@ class GetCampaignByName implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/ad_campaign/get_campaign_by_name';

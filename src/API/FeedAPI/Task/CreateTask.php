@@ -16,17 +16,19 @@ class CreateTask implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/feed/v1/task';
 
     /**
      * Create a new instance.
+     * @param string $marketplaceId
      * @param array $payload
      * @return void
      */
     public function __construct(
+        public readonly string $marketplaceId,
         public readonly array $payload,
     ) { }
 
@@ -63,5 +65,13 @@ class CreateTask implements BaseAPIRequest
             'feedType'      => ['required'],
             'schemaVersion' => ['required'],
         ])->validate();
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function headers(): array
+    {
+        return ['X-EBAY-C-MARKETPLACE-ID' => $this->marketplaceId];
     }
 }

@@ -10,11 +10,13 @@ use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use Rat\eBaySDK\Environment;
+use Rat\eBaySDK\API\ClientRegistrationAPI\Register\RegisterClient;
 use Rat\eBaySDK\Authentication\OAuthAuthentication;
+use Rat\eBaySDK\Authentication\RequestSigner;
 use Rat\eBaySDK\Contracts\Authentication;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
 use Rat\eBaySDK\Contracts\TraditionalAPIRequest;
+use Rat\eBaySDK\Enums\AuthenticationType;
 use Rat\eBaySDK\Enums\HTTPMethod;
 use Rat\eBaySDK\Events\APIRequest;
 use Rat\eBaySDK\Events\APIResponse;
@@ -49,7 +51,7 @@ class Client
     /**
      * Initialize a new instance of the Client class.
      * @param ?Environment $environment
-     * @param ?Authentication $Authentication
+     * @param ?Authentication $auth
      * @return void
      */
     public function __construct(
@@ -117,6 +119,7 @@ class Client
                 'options'   => $options
             ]);
         }
+        unset($options['cert'], $options['ssl_key']);
         event(new APIRequest($request, $options));
     }
 
@@ -129,6 +132,7 @@ class Client
      */
     protected function after(RequestInterface $request, array $options, ResponseInterface $response)
     {
+        unset($options['cert'], $options['ssl_key']);
         event(new APIResponse($request, $options, $response));
     }
 
@@ -141,7 +145,22 @@ class Client
     public function getClient(bool $credentialsToken = false, ?string $baseUri = null): GuzzleClient
     {
         $token = $credentialsToken ? $this->auth->getClientCredentialsToken() : $this->auth->getAccessToken();
+        return $this->transport($baseUri, "Bearer {$token}");
+    }
+
+    /**
+     * Build the HTTP transport.
+     * @param null|string $baseUri 
+     * @param null|string $authorization 
+     * @param null|RequestSigner $signer 
+     * @return GuzzleClient 
+     */
+    protected function transport(?string $baseUri, ?string $authorization, ?RequestSigner $signer = null): GuzzleClient
+    {
         $stack = HandlerStack::create();
+        if ($signer) {
+            $stack->push(Middleware::mapRequest($signer->sign(...)));
+        }
         $stack->push(Middleware::tap(
             fn ($request, $options) => $this->before($request, $options),
             fn ($request, $options, $promise) => $promise->then(
@@ -151,13 +170,14 @@ class Client
         return new GuzzleClient([
             'base_uri'  => $baseUri ?? $this->environment->getBaseUrl(),
             'handler'   => $stack,
-            'headers'   => [
+            'headers'   => array_filter([
                 'Accept'            => 'application/json',
                 'Accept-Charset'    => 'utf-8',
                 'Accept-Language'   => $this->environment->locale,
-                'Authorization'     => "Bearer {$token}",
+                'Authorization'     => $authorization,
                 'Content-Language'  => $this->environment->locale,
-            ],
+            ]),
+            'allow_redirects' => false,
             'http_errors'   => false
         ]);
     }
@@ -171,21 +191,23 @@ class Client
     {
         $path = $request->path();
 
-        // Replace path parameters
-        $params = array_map(
-            fn ($val) => $val instanceof BackedEnum ? $val->value : $val,
-            $request->params()
-        );
-        if (!empty($params)) {
-            $keys = array_map(fn ($item) => '{'. $item . '}', array_keys($params));
-            $values = array_values($params);
-            $path = str_replace($keys, $values, $path);
+        // Encode raw path segments once.
+        $params = $request->params();
+        $path = preg_replace_callback('/\{([^{}]+)\}/', function ($match) use ($params) {
+            $value = $params[$match[1]] ?? null;
+            $value = $value instanceof BackedEnum ? $value->value : $value;
+            if ($value === null || (string) $value === '') {
+                throw new \InvalidArgumentException("Missing path parameter: {$match[1]}.");
+            }
+            return rawurlencode((string) $value);
+        }, $path);
+        if ($path === null || strpbrk($path, '{}') !== false) {
+            throw new \InvalidArgumentException('Invalid API path.');
         }
 
-        // Add Query
-        $query = $request->query();
-        if (!empty($query)) {
-            $path .= '?' . QueryString::build($query);
+        $query = QueryString::build($request->query());
+        if ($query !== '') {
+            $path .= '?' . $query;
         }
 
         return $path;
@@ -199,6 +221,12 @@ class Client
      */
     protected function prepareRequest(BaseAPIRequest $request, array $options): array
     {
+        if ($request instanceof RegisterClient && !$this->throw) {
+            $options['cert'] = $request->certificate;
+            if ($request->privateKey !== null) {
+                $options['ssl_key'] = $request->privateKey;
+            }
+        }
         $body = null;
         if ($request->method() !== HTTPMethod::GET) {
             $body = $request->body();
@@ -237,7 +265,7 @@ class Client
         $body = $request->body();
         if (!($body instanceof XMLBody)) {
             throw new AuthorizationException(
-                'No XMLBody passed by the request interface. The TraditionalAPIs only supports XMLBody instances.'
+                'Trading requests require an XMLBody instance.'
             );
         }
 
@@ -245,15 +273,20 @@ class Client
         $options['headers']['X-EBAY-API-COMPATIBILITY-LEVEL'] = empty($request->compatibilityLevel())
             ? $this->environment->compatibilityLevel
             : $request->compatibilityLevel();
-        $options['headers']['X-EBAY-API-APP-NAME'] = $this->environment->clientId;
-        $options['headers']['X-EBAY-API-DEV-NAME'] = $this->environment->devId;
-        $options['headers']['X-EBAY-API-CERT-NAME'] = $this->environment->clientSecret;
+
+        // Auth'n'Auth bootstrap and token management.
+        if (AuthenticationType::forRequest($request) === AuthenticationType::LEGACY) {
+            $options['headers']['X-EBAY-API-APP-NAME'] = $this->environment->clientId;
+            $options['headers']['X-EBAY-API-DEV-NAME'] = $this->environment->devId;
+            $options['headers']['X-EBAY-API-CERT-NAME'] = $this->throw ? '[redacted]' : $this->environment->clientSecret;
+        } else {
+            $options['headers']['X-EBAY-API-IAF-TOKEN'] = $this->throw ? '[redacted]' : $this->auth->getAccessToken();
+        }
+        $options['headers']['Accept'] = 'text/xml';
         $options['headers']['X-EBAY-API-CALL-NAME'] = $request->callName();
-        $options['headers']['X-EBAY-API-SITEID'] = is_null($request->siteId())
-            ? $this->environment->siteId
-            : $request->siteId();
+        $options['headers']['X-EBAY-API-SITEID'] = $request->siteId();
         $options['headers']['Content-Type'] = 'text/xml; charset=utf-8';
-        $options['body'] = $body->render($request, $this->auth->getAccessToken());
+        $options['body'] = $body->render($request);
 
         // Custom Headers
         foreach ($request->headers() AS $key => $val) {
@@ -263,6 +296,60 @@ class Client
         }
 
         return $options;
+    }
+
+    /**
+     * Select the token and signing credentials for this operation.
+     * @param BaseAPIRequest $request 
+     * @return GuzzleClient 
+     */
+    protected function requestClient(BaseAPIRequest $request): GuzzleClient
+    {
+        $base = $request->base($this->environment->environment);
+        $path = $request->path();
+        $type = AuthenticationType::forRequest($request);
+        $postOrder = $type === AuthenticationType::POST_ORDER;
+        $sign = str_starts_with($path, '/sell/finances/')
+            || ($request instanceof TraditionalAPIRequest && $request->callName() === 'GetAccount')
+            || str_ends_with($path, '/issue_refund')
+            || ($postOrder && $request->method() === HTTPMethod::POST && (
+                $path === '/post-order/v2/cancellation' || str_ends_with($path, '/approve') || str_ends_with($path, '/decide')
+            ));
+
+        $signer = null;
+        if ($sign && ($this->environment->signatureKey || $this->environment->privateKey)) {
+            $signer = new RequestSigner($this->environment->signatureKey, $this->environment->privateKey);
+        }
+        if (in_array($type, [AuthenticationType::TRADING, AuthenticationType::LEGACY, AuthenticationType::NONE], true)) {
+            return $this->transport($base, null, $signer);
+        }
+        if ($this->throw) {
+            return $this->transport($base, ($postOrder ? 'IAF' : 'Bearer') . ' [redacted]', $signer);
+        }
+        if ($postOrder) {
+            return $this->transport($base, 'IAF ' . $this->auth->getAccessToken(), $signer);
+        }
+        if ($type === AuthenticationType::APPLICATION && $this->auth instanceof OAuthAuthentication) {
+            $scope = match (true) {
+                str_starts_with($path, '/commerce/vero/') => 'commerce.vero',
+                str_starts_with($path, '/commerce/feedback/') => 'commerce.feedback.readonly',
+                str_starts_with($path, '/buy/feed/') => 'buy.item.feed',
+                str_starts_with($path, '/buy/deal/') => 'buy.deal',
+                str_starts_with($path, '/buy/order/v2/') => 'buy.guest.order',
+                $path === '/buy/marketing/v1/similar_items' => 'buy.marketing.similaritems',
+                str_starts_with($path, '/buy/marketing/') => 'buy.marketing',
+                rtrim($path, '/') === '/buy/browse/v1/item' => 'buy.item.bulk',
+                default => null,
+            };
+            if ($scope) {
+                $token = $this->auth->getClientCredentialsToken('https://api.ebay.com/oauth/api_scope/' . $scope);
+                return $this->transport($base, 'Bearer ' . $token);
+            }
+        }
+        if ($signer) {
+            return $this->transport($base, 'Bearer ' . $this->auth->getAccessToken(), $signer);
+        }
+        return $this->getClient($type === AuthenticationType::APPLICATION, $base);
     }
 
     /**
@@ -312,10 +399,7 @@ class Client
             }
 
             // Execute Request
-            $client = $this->getClient(
-                $request->requiresCredentialsToken(),
-                $request->base($this->environment->environment)
-            );
+            $client = $this->requestClient($request);
             $response = $client->request(
                 $request->method()->value,
                 (string) $path,

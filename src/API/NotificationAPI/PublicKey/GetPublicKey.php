@@ -15,7 +15,7 @@ class GetPublicKey implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/notification/v1/public_key/{publicKeyId}';
@@ -51,5 +51,13 @@ class GetPublicKey implements BaseAPIRequest
     public function params(): array
     {
         return ['publicKeyId' => $this->publicKeyId];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

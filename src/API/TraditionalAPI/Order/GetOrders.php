@@ -8,6 +8,7 @@ use Rat\eBaySDK\Support\XMLBody;
 
 /**
  * GetOrders
+ * @deprecated Scheduled for decommissioning on 2027-06-30.
  * @see https://developer.ebay.com/devzone/xml/docs/Reference/eBay/GetOrders.html
  */
 class GetOrders implements TraditionalAPIRequest

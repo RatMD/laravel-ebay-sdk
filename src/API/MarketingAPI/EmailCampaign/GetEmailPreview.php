@@ -15,7 +15,7 @@ class GetEmailPreview implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/email_campaign/{emailCampaignId}/email_preview';

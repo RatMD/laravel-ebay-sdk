@@ -16,7 +16,7 @@ class GetReturnPolicies implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/metadata/v1/marketplace/{marketplaceId}/get_return_policies';
@@ -66,5 +66,13 @@ class GetReturnPolicies implements BaseAPIRequest
         return [
             'filter' => $this->filter
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

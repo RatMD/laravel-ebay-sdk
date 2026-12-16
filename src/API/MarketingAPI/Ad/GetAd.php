@@ -15,7 +15,7 @@ class GetAd implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/ad_campaign/{campaignId}/ad/{adId}';
@@ -24,11 +24,13 @@ class GetAd implements BaseAPIRequest
      * Create a new instance.
      * @param string $campaignId
      * @param string $adId
+     * @param null|string $fieldGroups
      * @return void
      */
     public function __construct(
         public readonly string $campaignId,
         public readonly string $adId,
+        public readonly ?string $fieldGroups = null,
     ) { }
 
     /**
@@ -53,5 +55,13 @@ class GetAd implements BaseAPIRequest
     public function params(): array
     {
         return ['campaignId' => $this->campaignId, 'adId' => $this->adId];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function query(): array
+    {
+        return ['fieldgroups' => $this->fieldGroups];
     }
 }

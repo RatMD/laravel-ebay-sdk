@@ -4,6 +4,7 @@ namespace Rat\eBaySDK\API\KeyManagementAPI\SigningKey;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
+use Rat\eBaySDK\Enums\ApiHost;
 use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
@@ -15,18 +16,18 @@ class GetSigningKey implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/developer/key_management/v1/signing_key/{signingKeyId}';
 
     /**
      * Create a new instance.
-     * @param string $signingKeyCipher
+     * @param string $signingKeyId
      * @return void
      */
     public function __construct(
-        public readonly string $signingKeyCipher,
+        public readonly string $signingKeyId,
     ) { }
 
     /**
@@ -34,11 +35,7 @@ class GetSigningKey implements BaseAPIRequest
      */
     public function base(string $environment): ?string
     {
-        if ($environment === 'production') {
-            return 'https://apiz.ebay.com';
-        } else {
-            return 'https://apiz.sandbox.ebay.com';
-        }
+        return ApiHost::SECURE->url($environment);
     }
 
     /**
@@ -62,6 +59,14 @@ class GetSigningKey implements BaseAPIRequest
      */
     public function params(): array
     {
-        return ['signingKeyCipher' => $this->signingKeyCipher];
+        return ['signingKeyId' => $this->signingKeyId];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

@@ -15,7 +15,7 @@ class FindCampaignByAdReference implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/ad_campaign/find_campaign_by_ad_reference';

@@ -15,7 +15,7 @@ class GetEvent implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/buy/deal/v1/event/{eventId}';
@@ -66,5 +66,13 @@ class GetEvent implements BaseAPIRequest
             'X-EBAY-C-ENDUSERCTX'       => $this->endUserCtx,
             'X-EBAY-C-MARKETPLACE-ID'   => $this->marketplaceId
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

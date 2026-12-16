@@ -16,7 +16,7 @@ class UpdateShippingCost implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/account/v2/rate_table/{rateTableId}/update_shipping_cost';

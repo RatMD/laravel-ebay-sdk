@@ -10,12 +10,12 @@ use Rat\eBaySDK\Enums\HTTPMethod;
  * GET /ad_campaign
  * @see https://developer.ebay.com/api-docs/sell/marketing/resources/campaign/methods/getCampaigns
  */
-class GetCampaign implements BaseAPIRequest
+class GetCampaigns implements BaseAPIRequest
 {
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/ad_campaign';
@@ -31,6 +31,7 @@ class GetCampaign implements BaseAPIRequest
      * @param null|string $campaignTargetingTypes
      * @param int $limit
      * @param int $offset
+     * @param null|string $marketplaceId
      * @return void
      */
     public function __construct(
@@ -43,6 +44,7 @@ class GetCampaign implements BaseAPIRequest
         public readonly ?string $campaignTargetingTypes = null,
         public readonly int $limit = 10,
         public readonly int $offset = 0,
+        public readonly ?string $marketplaceId = null,
     ) { }
 
     /**
@@ -67,6 +69,7 @@ class GetCampaign implements BaseAPIRequest
     public function query(): array
     {
         return [
+            'marketplace_id'            => $this->marketplaceId,
             'campaign_status'           => $this->campaignStatus,
             'start_date_range'          => $this->startDateRange,
             'end_date_range'            => $this->endDateRange,

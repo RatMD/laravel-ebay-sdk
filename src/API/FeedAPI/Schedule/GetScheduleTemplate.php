@@ -8,14 +8,14 @@ use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
  * GET /schedule_template/{scheduleTemplateId}
- * @see https://developer.ebay.com/api-docs/sell/feed/resources/schedule/methods/getScheduleTemplate
+ * @see https://developer.ebay.com/api-docs/sell/feed/resources/schedule_template/methods/getScheduleTemplate
  */
 class GetScheduleTemplate implements BaseAPIRequest
 {
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/feed/v1/schedule_template/{scheduleTemplateId}';

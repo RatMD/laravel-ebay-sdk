@@ -9,7 +9,7 @@ use Rat\eBaySDK\Enums\CountryCode;
 use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
- * POST /sales_tax/{countryCode}/{jurisdictionId}
+ * PUT /sales_tax/{countryCode}/{jurisdictionId}
  * @see https://developer.ebay.com/api-docs/sell/account/resources/sales_tax/methods/createOrReplaceSalesTax
  */
 class CreateOrReplaceSalesTax implements BaseAPIRequest
@@ -17,7 +17,7 @@ class CreateOrReplaceSalesTax implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/account/v1/sales_tax/{countryCode}/{jurisdictionId}';
@@ -40,7 +40,7 @@ class CreateOrReplaceSalesTax implements BaseAPIRequest
      */
     public function method(): HTTPMethod
     {
-        return HTTPMethod::POST;
+        return HTTPMethod::PUT;
     }
 
     /**

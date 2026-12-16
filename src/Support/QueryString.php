@@ -17,7 +17,7 @@ class QueryString
     public static function formatData(mixed $value, string $separator = ','): string
     {
         if ($value instanceof Stringable) {
-            return (string) $value->value;
+            return (string) $value;
         }
 
         if ($value instanceof BackedEnum) {

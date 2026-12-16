@@ -15,7 +15,7 @@ class GetDestinations implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/notification/v1/destination';
@@ -56,5 +56,13 @@ class GetDestinations implements BaseAPIRequest
             'continuation_token'    => $this->continuationToken,
             'limit'                 => $this->limit
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

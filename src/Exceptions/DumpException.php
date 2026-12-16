@@ -2,7 +2,7 @@
 
 namespace Rat\eBaySDK\Exceptions;
 
-use GuzzleHttp\Psr7\Stream;
+use Psr\Http\Message\StreamInterface;
 use GuzzleHttp\Psr7\Uri;
 
 class DumpException extends SDKException
@@ -45,7 +45,7 @@ class DumpException extends SDKException
             ];
         }
 
-        if (!empty($details['body']) && $details['body'] instanceof Stream) {
+        if (!empty($details['body']) && $details['body'] instanceof StreamInterface) {
             $details['body'] = $details['body']->getContents();
         }
 

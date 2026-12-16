@@ -1,32 +1,32 @@
 <?php declare(strict_types=1);
 
-namespace Rat\eBaySDK\API\FeedAPI\Schedule;
+namespace Rat\eBaySDK\API\AccountAPIv2\RateTable;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
 use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
- * GET /schedule/{scheduleId}/download_result_file
- * @see https://developer.ebay.com/api-docs/sell/feed/resources/schedule/methods/getLatestResultFile
+ * GET /rate_table/{rateTableId}
+ * @see https://developer.ebay.com/api-docs/sell/account/v2/resources/rate_table/methods/getRateTable
  */
-class GetLastResultFile implements BaseAPIRequest
+class GetRateTable implements BaseAPIRequest
 {
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
-    public const PATH = '/sell/feed/v1/schedule/{scheduleId}/download_result_file';
+    public const PATH = '/sell/account/v2/rate_table/{rateTableId}';
 
     /**
      * Create a new instance.
-     * @param string $scheduleId
+     * @param string $rateTableId
      * @return void
      */
     public function __construct(
-        public readonly string $scheduleId,
+        public readonly string $rateTableId
     ) { }
 
     /**
@@ -50,6 +50,6 @@ class GetLastResultFile implements BaseAPIRequest
      */
     public function params(): array
     {
-        return ['scheduleId' => $this->scheduleId];
+        return ['rateTableId' => $this->rateTableId];
     }
 }

@@ -15,7 +15,7 @@ class GetItems implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/buy/browse/v1/item';
@@ -74,5 +74,13 @@ class GetItems implements BaseAPIRequest
             'X-EBAY-C-ENDUSERCTX'       => $this->endUserCtx,
             'X-EBAY-C-MARKETPLACE-ID'   => $this->marketplaceId
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

@@ -7,7 +7,7 @@ use Rat\eBaySDK\Contracts\BaseAPIRequest;
 use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
- * GET /store/task/{taskId}
+ * GET /store/tasks/{taskId}
  * @see https://developer.ebay.com/api-docs/sell/stores/resources/store/methods/getStoreTask
  */
 class GetStoreTask implements BaseAPIRequest
@@ -15,10 +15,10 @@ class GetStoreTask implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
-    public const PATH = '/sell/stores/v1/store/task/{taskId}';
+    public const PATH = '/sell/stores/v1/store/tasks/{taskId}';
 
     /**
      * Create a new instance.

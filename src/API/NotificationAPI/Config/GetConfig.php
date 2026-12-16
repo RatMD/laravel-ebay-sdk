@@ -15,7 +15,7 @@ class GetConfig implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/notification/v1/config';
@@ -40,5 +40,13 @@ class GetConfig implements BaseAPIRequest
     public function path(): string
     {
         return self::PATH;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

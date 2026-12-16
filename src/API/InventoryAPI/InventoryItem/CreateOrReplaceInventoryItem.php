@@ -15,7 +15,7 @@ class CreateOrReplaceInventoryItem implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/inventory/v1/inventory_item/{sku}';
@@ -52,8 +52,7 @@ class CreateOrReplaceInventoryItem implements BaseAPIRequest
      */
     public function params(): array
     {
-        $sku = str_replace('#', '%23', $this->sku);
-        return ['sku' => $sku];
+        return ['sku' => $this->sku];
     }
 
     /**

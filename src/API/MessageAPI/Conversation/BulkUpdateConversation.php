@@ -15,7 +15,7 @@ class BulkUpdateConversation implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/message/v1/bulk_update_conversation';

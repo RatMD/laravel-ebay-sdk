@@ -1,34 +1,36 @@
 <?php declare(strict_types=1);
 
-namespace Rat\eBaySDK\API\MarketingAPI\Ad;
+namespace Rat\eBaySDK\API\PostOrderAPI\Return;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
 use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
- * POST /ad_campaign/{campaignId}/bulk_create_ads_by_inventory_reference
- * @see https://developer.ebay.com/api-docs/sell/marketing/resources/ad/methods/bulkCreateAdsByInventoryReference
+ * POST /return/{returnId}/issue_refund
+ * @see https://developer.ebay.com/develop/api/spec/post_order_api.json#/paths/~1post-order~1v2~1return~1{returnId}~1issue_refund/post
  */
-class BulkCreateAdsByInventoryReference implements BaseAPIRequest
+class IssueReturnRefund implements BaseAPIRequest
 {
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
-    public const PATH = '/sell/marketing/v1/ad_campaign/{campaignId}/bulk_create_ads_by_inventory_reference';
+    public const PATH = '/post-order/v2/return/{returnId}/issue_refund';
 
     /**
      * Create a new instance.
-     * @param string $campaignId
+     * @param string $returnId
      * @param array $payload
+     * @param null|string $marketplaceId
      * @return void
      */
     public function __construct(
-        public readonly string $campaignId,
+        public readonly string $returnId,
         public readonly array $payload,
+        public readonly ?string $marketplaceId = null,
     ) { }
 
     /**
@@ -52,7 +54,19 @@ class BulkCreateAdsByInventoryReference implements BaseAPIRequest
      */
     public function params(): array
     {
-        return ['campaignId' => $this->campaignId];
+        return [
+            'returnId' => $this->returnId,
+        ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function headers(): array
+    {
+        return [
+            'X-EBAY-C-MARKETPLACE-ID' => $this->marketplaceId,
+        ];
     }
 
     /**

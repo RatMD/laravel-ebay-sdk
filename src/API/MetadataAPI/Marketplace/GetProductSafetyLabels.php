@@ -15,7 +15,7 @@ class GetProductSafetyLabels implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/metadata/v1/marketplace/{marketplaceId}/get_product_safety_labels';
@@ -53,5 +53,13 @@ class GetProductSafetyLabels implements BaseAPIRequest
         return [
             'marketplaceId' => $this->marketplaceId
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

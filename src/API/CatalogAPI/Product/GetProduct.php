@@ -15,7 +15,7 @@ class GetProduct implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/catalog/v1_beta/product/{epid}';
@@ -23,10 +23,12 @@ class GetProduct implements BaseAPIRequest
     /**
      * Create a new instance.
      * @param string $epid
+     * @param null|string $marketplaceId
      * @return void
      */
     public function __construct(
         public readonly string $epid,
+        public readonly ?string $marketplaceId = null,
     ) { }
 
     /**
@@ -53,5 +55,13 @@ class GetProduct implements BaseAPIRequest
         return [
             'epid' => $this->epid,
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function headers(): array
+    {
+        return ['X-EBAY-C-MARKETPLACE-ID' => $this->marketplaceId];
     }
 }

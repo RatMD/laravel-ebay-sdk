@@ -91,11 +91,11 @@ class AuthorizeCommand extends Command
     protected function getAuthentication(): OAuthAuthentication
     {
         return new OAuthAuthentication(new Environment(
-            clientId: $this->resolveValue('client-id', 'EBAY_CLIENT_ID'),
-            clientSecret: $this->resolveValue('client-secret', 'EBAY_CLIENT_SECRET'),
-            redirectUri: $this->resolveValue('redirect-uri', 'EBAY_REDIRECT_URI'),
-            devId: $this->resolveValue('redirect-uri', 'EBAY_REDIRECT_URI'),
-            environment: $this->resolveValue('environment', 'EBAY_API_ENVIRONMENT', 'sandbox'),
+            clientId: $this->resolveValue('client-id', 'client_id'),
+            clientSecret: $this->resolveValue('client-secret', 'client_secret'),
+            redirectUri: $this->resolveValue('redirect-uri', 'redirect_uri'),
+            devId: $this->resolveValue('dev-id', 'dev_id'),
+            environment: $this->resolveValue('environment', 'environment', 'sandbox'),
             authorizationScopes: $this->resolveScopes('authorization'),
             credentialScopes: $this->resolveScopes('credentials'),
         ));
@@ -104,20 +104,20 @@ class AuthorizeCommand extends Command
     /**
      *
      * @param string $option
-     * @param string $envKey
+     * @param string $configKey
      * @param mixed|null $default
      * @return mixed
      */
-    protected function resolveValue(string $option, string $envKey, mixed $default = null): mixed
+    protected function resolveValue(string $option, string $configKey, mixed $default = null): mixed
     {
         $value = $this->option($option);
         if ($value !== null && $value !== '' && $value !== []) {
             return $value;
         }
 
-        $envValue = env($envKey);
-        if ($envValue !== null && $envValue !== '') {
-            return $envValue;
+        $configured = config('ebay-sdk.credentials.' . $configKey);
+        if ($configured !== null && $configured !== '') {
+            return $configured;
         }
 
         return $default;

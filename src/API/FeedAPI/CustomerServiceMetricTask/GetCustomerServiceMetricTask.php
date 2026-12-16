@@ -15,7 +15,7 @@ class GetCustomerServiceMetricTask implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/feed/v1/customer_service_metric_task/{taskId}';

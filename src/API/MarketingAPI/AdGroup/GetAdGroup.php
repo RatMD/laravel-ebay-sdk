@@ -7,7 +7,7 @@ use Rat\eBaySDK\Contracts\BaseAPIRequest;
 use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
- * GET /ad_campaign/{campaignId}/ad_group/{addGroupId}
+ * GET /ad_campaign/{campaignId}/ad_group/{adGroupId}
  * @see https://developer.ebay.com/api-docs/sell/marketing/resources/ad_group/methods/getAdGroup
  */
 class GetAdGroup implements BaseAPIRequest
@@ -15,7 +15,7 @@ class GetAdGroup implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/ad_campaign/{campaignId}/ad_group/{adGroupId}';

@@ -2,8 +2,22 @@
 
 namespace Rat\eBaySDK;
 
+use Rat\eBaySDK\Enums\ApiHost;
+
 class Environment
 {
+    /**
+     * 
+     * @var string
+     */
+    public readonly string $signatureKey;
+
+    /**
+     * 
+     * @var string
+     */
+    public readonly string $privateKey;
+
     /**
      *
      * @var string
@@ -78,8 +92,8 @@ class Environment
 
     /**
      *
-     * @param null|string $certId
-     * @param null|string $certSecret
+     * @param null|string $clientId
+     * @param null|string $clientSecret
      * @param null|string $redirectUri
      * @param null|string $devId
      * @param null|string $environment
@@ -90,6 +104,8 @@ class Environment
      * @param null|string $locale
      * @param null|string $compatibilityLevel
      * @param null|int|string $siteId
+     * @param null|string $signatureKey
+     * @param null|string $privateKey
      * @return void
      */
     public function __construct(
@@ -105,8 +121,12 @@ class Environment
         null|string $locale = null,
         null|string $compatibilityLevel = null,
         null|int|string $siteId = null,
+        ?string $signatureKey = null,
+        #[\SensitiveParameter] ?string $privateKey = null,
     )
     {
+        $this->signatureKey = $signatureKey ?? (string) config('ebay-sdk.signing.key', '');
+        $this->privateKey = $privateKey ?? (string) config('ebay-sdk.signing.private_key', '');
         $this->clientId = $clientId ?? config('ebay-sdk.credentials.client_id');
         $this->clientSecret = $clientSecret ?? config('ebay-sdk.credentials.client_secret');
         $this->redirectUri = $redirectUri ?? config('ebay-sdk.credentials.redirect_uri');
@@ -117,7 +137,7 @@ class Environment
         $this->debug = is_null($debug) ? config('ebay-sdk.options.debug', false) : $debug;
         $this->caching = is_null($caching) ? config('ebay-sdk.options.caching', false) : $caching;
         $this->locale = $locale ?? config('ebay-sdk.options.locale', 'en-US');
-        $this->compatibilityLevel = $compatibilityLevel ?? config('ebay-sdk.traditional.compatibility_level', '1395');
+        $this->compatibilityLevel = $compatibilityLevel ?? config('ebay-sdk.traditional.compatibility_level', '1489');
         $this->siteId = intval(is_null($siteId) ? config('ebay-sdk.traditional.site_id', 0) : $siteId);
     }
 
@@ -137,11 +157,7 @@ class Environment
      */
     public function getAuthUrl(?string $environment = null)
     {
-        if (($environment ?? $this->environment) === 'production') {
-            return 'https://auth.ebay.com/oauth2/authorize';
-        } else {
-            return 'https://auth.sandbox.ebay.com/oauth2/authorize';
-        }
+        return ApiHost::AUTH->url($environment ?? $this->environment) . '/oauth2/authorize';
     }
 
     /**
@@ -151,11 +167,7 @@ class Environment
      */
     public function getBaseUrl(?string $environment = null)
     {
-        if (($environment ?? $this->environment) === 'production') {
-            return 'https://api.ebay.com';
-        } else {
-            return 'https://api.sandbox.ebay.com';
-        }
+        return ApiHost::DEFAULT->url($environment ?? $this->environment);
     }
 
     /**

@@ -15,7 +15,7 @@ class DownloadFile implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/buy/feed/v1/file/{fileId}/download';
@@ -66,5 +66,13 @@ class DownloadFile implements BaseAPIRequest
             'X-EBAY-C-MARKETPLACE-ID'   => $this->marketplaceId,
             'Range'                     => $this->range
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

@@ -18,7 +18,7 @@ class GetOffers implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/inventory/v1/offer';
@@ -63,8 +63,8 @@ class GetOffers implements BaseAPIRequest
     {
         return [
             'sku'               => (string) $this->sku,
-            'marketplace_id'    => (string) $this->limit,
-            'format'            => (string) $this->limit,
+            'marketplace_id'    => $this->marketplaceId,
+            'format'            => $this->format,
             'limit'             => (string) $this->limit,
             'offset'            => (string) $this->offset,
         ];
@@ -77,7 +77,7 @@ class GetOffers implements BaseAPIRequest
     {
         Validator::make($this->query(), [
             'sku'   => ['required'],
-            'limit' => ['required', 'min:1', 'max:100']
+            'limit' => ['required', 'integer', 'min:1', 'max:100']
         ])->validate();
     }
 }

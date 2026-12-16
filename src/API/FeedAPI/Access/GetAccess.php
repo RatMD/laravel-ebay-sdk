@@ -15,7 +15,7 @@ class GetAccess implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/buy/feed/v1/access';
@@ -40,5 +40,13 @@ class GetAccess implements BaseAPIRequest
     public function path(): string
     {
         return self::PATH;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

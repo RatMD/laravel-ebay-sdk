@@ -4,6 +4,7 @@ namespace Rat\eBaySDK\API\OrderAPI\GuestCheckoutSession;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
+use Rat\eBaySDK\Enums\ApiHost;
 use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
@@ -15,20 +16,22 @@ class InitiateGuestCheckoutSession implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
-    public const PATH = '/uy/order/v2/guest_checkout_session/initiate';
+    public const PATH = '/buy/order/v2/guest_checkout_session/initiate';
 
     /**
      * Create a new instance.
      * @param string $marketplaceId
      * @param null|string $endUserCtx
+     * @param null|array $payload
      * @return void
      */
     public function __construct(
         public readonly string $marketplaceId,
         public readonly ?string $endUserCtx = null,
+        public readonly ?array $payload = null,
     ) { }
 
     /**
@@ -36,11 +39,7 @@ class InitiateGuestCheckoutSession implements BaseAPIRequest
      */
     public function base(string $environment): ?string
     {
-        if ($environment === 'production') {
-            return 'https://apix.ebay.com';
-        } else {
-            return 'https://apix.sandbox.ebay.com';
-        }
+        return ApiHost::CHECKOUT->url($environment);
     }
 
     /**
@@ -68,5 +67,21 @@ class InitiateGuestCheckoutSession implements BaseAPIRequest
             'X-EBAY-C-ENDUSERCTX'       => $this->endUserCtx,
             'X-EBAY-C-MARKETPLACE-ID'   => $this->marketplaceId
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function body(): ?array
+    {
+        return $this->payload;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

@@ -15,7 +15,7 @@ class UpdateInventoryLocation implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/inventory/v1/location/{merchantLocationKey}/update_location_details';

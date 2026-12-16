@@ -5,6 +5,7 @@ namespace Rat\eBaySDK;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Str;
 use Psr\Http\Message\ResponseInterface;
+use Rat\eBaySDK\Exceptions\RequestException;
 
 class Response implements Arrayable
 {
@@ -85,7 +86,7 @@ class Response implements Arrayable
      */
     public function location(): ?string
     {
-        return $this->headers['Location'] ?? $this->headers['location'] ?? null;
+        return $this->header('Location');
     }
 
     /**
@@ -107,14 +108,16 @@ class Response implements Arrayable
             $decoded = json_decode($this->body, true);
             return (json_last_error() === JSON_ERROR_NONE) ? $decoded : $this->body;
         } else if ($this->contentType === 'application/xml' || $this->contentType === 'text/xml') {
-            libxml_use_internal_errors(true);
-
-            $xmlObject = simplexml_load_string($this->body, 'SimpleXMLElement', \LIBXML_NOCDATA);
-            if ($xmlObject === false) {
+            $previous = libxml_use_internal_errors(true);
+            try {
+                $xml = simplexml_load_string($this->body, 'SimpleXMLElement', \LIBXML_NOCDATA | \LIBXML_NONET);
+                if ($xml === false) {
+                    throw new RequestException('Invalid XML body received.');
+                }
+                return json_decode(json_encode($xml), true);
+            } finally {
                 libxml_clear_errors();
-                throw new \Exception('Invalid XML Body received.');
-            } else {
-                return json_decode(json_encode($xmlObject), true);
+                libxml_use_internal_errors($previous);
             }
         } else {
             return $this->body;
@@ -122,42 +125,114 @@ class Response implements Arrayable
     }
 
     /**
-     *
-     * @return bool
+     * Return the first header value.
+     * @param string $name 
+     * @return null|string 
+     */
+    public function header(string $name): ?string
+    {
+        foreach ($this->headers as $key => $value) {
+            if (strcasecmp($key, $name) === 0) {
+                return is_array($value) ? ($value[0] ?? null) : $value;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Check both HTTP and application status.
+     * @return bool 
+     */
+    public function successful(): bool
+    {
+        return $this->ok() && !$this->hasErrors();
+    }
+
+    /**
+     * Check for HTTP or API failures.
+     * @return bool 
+     */
+    public function failed(): bool
+    {
+        return !$this->successful();
+    }
+
+    /**
+     * Check for mixed results.
+     * @return bool 
+     */
+    public function partiallyFailed(): bool
+    {
+        $content = $this->content();
+        if (($content['Ack'] ?? null) === 'PartialFailure') {
+            return true;
+        }
+
+        $success = $failure = false;
+        foreach ((array) ($content['responses'] ?? []) as $item) {
+            if (!is_array($item) || $this->itemFailed($item)) {
+                $failure = true;
+            } else {
+                $success = true;
+            }
+        }
+        return $success && $failure;
+    }
+
+    /**
+     * Throw on unsuccessful responses.
+     * @return Response 
+     * @throws RequestException 
+     */
+    public function throw(): self
+    {
+        if ($this->failed()) {
+            throw new RequestException("eBay request failed (HTTP {$this->statusCode}).", $this->statusCode);
+        }
+        return $this;
+    }
+
+    /**
+     * Check for API errors.
+     * @return bool 
      */
     public function hasErrors(): bool
     {
-        return count($this->errors()) > 0;
+        $content = $this->content();
+        if (in_array($content['Ack'] ?? null, ['Failure', 'PartialFailure'], true) || $this->errors()) {
+            return true;
+        }
+        foreach ((array) ($content['responses'] ?? []) as $item) {
+            if (!is_array($item) || $this->itemFailed($item)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
-     *
-     * @return array
+     * 
+     * @param array $item 
+     * @return bool 
+     */
+    private function itemFailed(array $item): bool
+    {
+        $status = (int) ($item['statusCode'] ?? 200);
+        return $status < 200 || $status >= 300 || !empty($item['errors']);
+    }
+
+    /**
+     * Return API errors.
+     * @return array 
      */
     public function errors(): array
     {
-        $content = $this->content();
-
-        if (is_array($content)) {
-            if (array_key_exists('errors', $content)) {
-                return $content['errors'];
-            }
-            if (array_key_exists('error', $content)) {
-                return $content['error'];
-            }
-            if (array_key_exists('Errors', $content)) {
-                return $content['Errors'];
-            }
-            if (array_key_exists('Error', $content)) {
-                return $content['Error'];
-            }
-        }
-        return [];
+        return $this->messages(false);
     }
 
     /**
-     *
-     * @return bool
+     * Check for API warnings.
+     * @return bool 
      */
     public function hasWarnings(): bool
     {
@@ -165,27 +240,41 @@ class Response implements Arrayable
     }
 
     /**
-     *
-     * @return array
+     * Return API warnings.
+     * @return array 
      */
     public function warnings(): array
     {
-        $content = $this->content();
+        return $this->messages(true);
+    }
 
-        if (is_array($content)) {
-            if (array_key_exists('warnings', $content)) {
-                return $content['warnings'];
-            }
-            if (array_key_exists('warning', $content)) {
-                return $content['warning'];
-            }
-            if (array_key_exists('Warnings', $content)) {
-                return $content['Warnings'];
-            }
-            if (array_key_exists('Warning', $content)) {
-                return $content['Warning'];
+    /**
+     * Separate Trading warnings from errors.
+     * @param bool $warnings 
+     * @return array 
+     */
+    private function messages(bool $warnings): array
+    {
+        $content = $this->content();
+        if (!is_array($content)) {
+            return [];
+        }
+        $key = $warnings ? 'warning' : 'error';
+        $messages = (array) ($content[$key . 's'] ?? $content[$key] ?? $content[ucfirst($key)] ?? []);
+        if ($warnings) {
+            $messages = (array) ($content['Warnings'] ?? $messages);
+        }
+        $trading = (array) ($content['Errors'] ?? []);
+        foreach (array_is_list($trading) ? $trading : [$trading] as $entry) {
+            if ((($entry['SeverityCode'] ?? 'Error') === 'Warning') === $warnings) {
+                $messages[] = $entry;
             }
         }
-        return [];
+        foreach ((array) ($content['responses'] ?? []) as $item) {
+            foreach ((array) ($item[$key . 's'] ?? []) as $message) {
+                $messages[] = $message;
+            }
+        }
+        return $messages;
     }
 }

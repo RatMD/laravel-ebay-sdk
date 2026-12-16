@@ -8,6 +8,7 @@ use Rat\eBaySDK\Support\XMLBody;
 
 /**
  * SendInvoice
+ * @deprecated Scheduled for decommissioning on 2027-06-30.
  * @see https://developer.ebay.com/devzone/xml/docs/Reference/eBay/SendInvoice.html
  */
 class SendInvoice implements TraditionalAPIRequest

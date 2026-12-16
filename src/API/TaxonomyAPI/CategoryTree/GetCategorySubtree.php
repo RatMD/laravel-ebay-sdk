@@ -15,7 +15,7 @@ class GetCategorySubtree implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/taxonomy/v1/category_tree/{categoryTreeId}/get_category_subtree';
@@ -79,5 +79,13 @@ class GetCategorySubtree implements BaseAPIRequest
         } else {
             return [];
         }
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

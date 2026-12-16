@@ -11,6 +11,7 @@ namespace Rat\eBaySDK\Notifications;
  * This notification will appear in the GetItemTransactions call response. See
  * CheckoutBuyerRequestsTotal for additional information about this notification.
  *
+ * @deprecated Scheduled for decommissioning on 2027-06-30.
  * @see https://developer.ebay.com/devzone/xml/docs/reference/ebay/types/NotificationEventTypeCodeType.html
  */
 class CheckoutBuyerRequestsTotal

@@ -15,7 +15,7 @@ class CreateFlatShippingRules implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/account/v2/combined_shipping_rules/create_flat_shipping_rules';

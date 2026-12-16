@@ -15,15 +15,15 @@ class GetReportMetadata implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/ad_report_metadata';
 
     /**
      * Create a new instance.
-     * @param string $fundingModel
-     * @param string $channel
+     * @param null|string $fundingModel
+     * @param null|string $channel
      * @return void
      */
     public function __construct(
@@ -56,5 +56,13 @@ class GetReportMetadata implements BaseAPIRequest
             'funding_model' => $this->fundingModel,
             'channel'       => $this->channel
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

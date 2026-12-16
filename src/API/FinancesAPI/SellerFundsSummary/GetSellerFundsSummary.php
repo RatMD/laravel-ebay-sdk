@@ -4,6 +4,7 @@ namespace Rat\eBaySDK\API\FinancesAPI\SellerFundsSummary;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
+use Rat\eBaySDK\Enums\ApiHost;
 use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
@@ -15,10 +16,10 @@ class GetSellerFundsSummary implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
-    public const PATH = '/sell/account/v1/seller_funds_summary';
+    public const PATH = '/sell/finances/v1/seller_funds_summary';
 
     /**
      * Create a new instance.
@@ -53,5 +54,13 @@ class GetSellerFundsSummary implements BaseAPIRequest
         return [
             'X-EBAY-C-MARKETPLACE-ID'   => $this->marketplaceId
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function base(string $environment): ?string
+    {
+        return ApiHost::SECURE->url($environment);
     }
 }

@@ -4,6 +4,7 @@ namespace Rat\eBaySDK\API\MediaAPI\Image;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
+use Rat\eBaySDK\Enums\ApiHost;
 use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
@@ -15,7 +16,7 @@ class CreateImageFromUrl implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/media/v1_beta/image/create_image_from_url';
@@ -34,11 +35,7 @@ class CreateImageFromUrl implements BaseAPIRequest
      */
     public function base(string $environment): ?string
     {
-        if ($environment === 'production') {
-            return 'https://apim.ebay.com';
-        } else {
-            return 'https://apim.sandbox.ebay.com';
-        }
+        return ApiHost::MEDIA->url($environment);
     }
 
     /**

@@ -15,10 +15,10 @@ class PlaceProxyBid implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
-    public const PATH = '/buy/marketing/v1_beta/bidding/{itemId}/place_proxy_bid';
+    public const PATH = '/buy/offer/v1_beta/bidding/{itemId}/place_proxy_bid';
 
     /**
      * Create a new instance.

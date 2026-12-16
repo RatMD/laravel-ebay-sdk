@@ -15,7 +15,7 @@ class GetAudiences implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/email_campaign/audience';
@@ -55,7 +55,7 @@ class GetAudiences implements BaseAPIRequest
     public function query(): array
     {
         return [
-            'email_campaign_type'   => $this->emailCampaignType,
+            'emailCampaignType'     => $this->emailCampaignType,
             'limit'                 => $this->limit,
             'offset'                => $this->offset,
         ];

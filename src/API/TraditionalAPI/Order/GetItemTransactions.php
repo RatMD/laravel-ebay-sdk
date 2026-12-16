@@ -8,6 +8,7 @@ use Rat\eBaySDK\Support\XMLBody;
 
 /**
  * GetItemTransactions
+ * @deprecated Scheduled for decommissioning on 2027-06-30.
  * @see https://developer.ebay.com/devzone/xml/docs/Reference/eBay/GetItemTransactions.html
  */
 class GetItemTransactions implements TraditionalAPIRequest

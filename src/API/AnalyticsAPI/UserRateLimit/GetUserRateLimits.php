@@ -15,7 +15,7 @@ class GetUserRateLimits implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/developer/analytics/v1_beta/user_rate_limit';

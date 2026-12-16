@@ -20,10 +20,10 @@ class FilterQuery implements RawQueryPart
      */
     public function __toString(): string
     {
-        $query = '';
+        $query = [];
         foreach ($this->filters AS $key => $value) {
-            $query .= "{$key}:" . urlencode(QueryString::formatData($value));
+            $query[] = "{$key}:" . urlencode(QueryString::formatData($value));
         }
-        return $query;
+        return implode(',', $query);
     }
 }

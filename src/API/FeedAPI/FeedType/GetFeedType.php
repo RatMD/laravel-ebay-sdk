@@ -15,7 +15,7 @@ class GetFeedType implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/buy/feed/v1/feed_type/{feedTypeId}';
@@ -51,5 +51,13 @@ class GetFeedType implements BaseAPIRequest
     public function params(): array
     {
         return ['feedTypeId' => $this->feedTypeId];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

@@ -7,4 +7,5 @@ if (file_exists(__DIR__ . '/../.env.testing')) {
     Dotenv::createImmutable(dirname(__DIR__), ['.env.testing'])->safeLoad();
 }
 
-uses(TestCase::class)->in(__DIR__);
+uses(TestCase::class)->in('Feature');
+uses(Orchestra\Testbench\TestCase::class)->in('Unit');

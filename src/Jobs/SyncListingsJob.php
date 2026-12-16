@@ -28,7 +28,7 @@ class SyncListingsJob implements ShouldQueue, ShouldBeUniqueUntilProcessing
      * @param string $to
      * @param int $limit
      * @param string $interval
-     * @param string $handler
+     * @param class-string<SyncListingsHandler> $handler
      * @param string $cacheKey
      * @param int $timeout
      * @param bool $failOnTimeout
@@ -48,6 +48,7 @@ class SyncListingsJob implements ShouldQueue, ShouldBeUniqueUntilProcessing
 
     /**
      * Get the unique ID for the job.
+     * @return string 
      */
     public function uniqueId(): string
     {

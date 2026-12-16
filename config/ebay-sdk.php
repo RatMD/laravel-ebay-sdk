@@ -1,16 +1,33 @@
-<?php
+<?php declare(strict_types=1);
 
 return [
+    /*
+     |--------------------------------------------------------------------------
+     | eBay HTTP Message Signatures
+     |--------------------------------------------------------------------------
+     |
+     | Set both keys for requests that require signing for EU or UK sellers.
+     | Use the key pair from the eBay Key Management API for this environment.
+     |
+     | - key: Public key as JWE.
+     | - private_key: Matching private key in base64 PKCS#8 or PEM format.
+     |
+     */
+    'signing' => [
+        'key' => env('EBAY_SIGNATURE_KEY'),
+        'private_key' => env('EBAY_PRIVATE_KEY'),
+    ],
+
     /*
      |--------------------------------------------------------------------------
      | eBay OAuth / API Credentials
      |--------------------------------------------------------------------------
      |
-     | - client_id: Your eBay App's Client ID (App ID).
-     | - client_secret: Your eBay App's Client Secret (Cert ID).
-     | - redirect_uri: Your eBay App's Redirect URI or RuName.
-     | - dev_id: Your eBay App's Dev ID (for Traditional API usage only).
-     | - environment: The desired environment 'sandbox' or 'production'.
+     | - client_id: eBay application ID (App ID).
+     | - client_secret: Application secret (Cert ID).
+     | - redirect_uri: Redirect URL name (RuName) registered with eBay.
+     | - dev_id: Developer ID for legacy Trading API authentication.
+     | - environment: Use 'sandbox' or 'production'.
      |
      */
     'credentials' => [
@@ -26,9 +43,9 @@ return [
      | eBay Client / Authentication Settings
      |--------------------------------------------------------------------------
      |
-     | - caching: Determines whether to cache access tokens or not.
-     | - debug: Whether to debug all requests or not.
-     | - locale: Specify the Content-Language / locale value on requests.
+     | - caching: Cache user and application access tokens.
+     | - debug: Include response bodies in OAuth exceptions.
+     | - locale: Default language for request and response headers.
      |
      */
     'options' => [
@@ -39,21 +56,20 @@ return [
 
     /*
      |--------------------------------------------------------------------------
-     | Default Traditional API Settings
+     | Trading API Defaults
      |--------------------------------------------------------------------------
      |
-     | Default configuration for eBay Traditional (XML/SOAP) API calls. These
-     | values are used unless explicitly overridden per request.
+     | Individual requests can override these XML settings.
      |
-     | - compatibility_level: API schema version used for requests/responses.
-     | - error_language: Language/locale for error messages returned by eBay.
-     | - error_handling: Strategy for handling partial failures.
-     | - site_id: The desired eBay marketplace ID.
-     | - warning_level: Controls verbosity of warning messages in API responses.
+     | - compatibility_level: Trading API schema version.
+     | - error_language: Locale for eBay error messages.
+     | - error_handling: How eBay handles partial failures.
+     | - site_id: Numeric eBay site ID.
+     | - warning_level: Level of detail in eBay warnings.
      |
      */
     'traditional' => [
-        'compatibility_level' => env('EBAY_COMPATIBILITY_LEVEL', '1395'),
+        'compatibility_level' => env('EBAY_COMPATIBILITY_LEVEL', '1489'),
         'error_language' => str_replace('-', '_', env('EBAY_LOCALE', 'en_US')),
         'error_handling' => 'BestEffort',
         'site_id' => env('EBAY_SITE_ID', 0),
@@ -63,22 +79,20 @@ return [
     'oauth' => [
         /*
          |----------------------------------------------------------------------
-         | Enable OAuth Package Routes
+         | OAuth Routes
          |----------------------------------------------------------------------
          |
-         | Determines whether the package should register its default OAuth
-         | routes. It is recommended to declare your own routes.
+         | Register the built-in OAuth routes. Leave disabled for custom routes.
          |
          */
         'routes' => false,
 
         /*
          |----------------------------------------------------------------------
-         | Additional Middleware
+         | OAuth Middleware
          |----------------------------------------------------------------------
          |
-         | Extra middleware applied to the package’s built-in OAuth routes.
-         | These will only take effect when OAuth routes are enabled.
+         | Middleware applied to the built-in OAuth routes.
          |
          */
         'middleware' => [
@@ -91,85 +105,64 @@ return [
 
     'marketplace_deletion' => [
         /*
-        |----------------------------------------------------------------------
-        | Enable Marketplace Account Deletion Routes
-        |----------------------------------------------------------------------
-        |
-        | Determines whether the package should register its default endpoint
-        | for eBay Marketplace Account Deletion / Closure notifications.
-        |
-        */
+         |----------------------------------------------------------------------
+         | Marketplace Account Deletion Routes
+         |----------------------------------------------------------------------
+         |
+         | Register the endpoint for account deletion and closure notifications.
+         |
+         */
         'routes' => false,
 
         /*
-        |----------------------------------------------------------------------
-        | Additional Middleware
-        |----------------------------------------------------------------------
-        |
-        | Extra middleware applied to the package’s built-in marketplace
-        | deletion endpoint. These will only take effect when the package
-        | routes are enabled.
-        |
-        */
+         |----------------------------------------------------------------------
+         | Marketplace Account Deletion Middleware
+         |----------------------------------------------------------------------
+         |
+         | Middleware applied to the built-in account deletion endpoint.
+         |
+         */
         'middleware' => [ ],
 
         /*
-        |----------------------------------------------------------------------
-        | Marketplace Deletion Verification Token
-        |----------------------------------------------------------------------
-        |
-        | Shared verification token used for endpoint validation during the
-        | marketplace account deletion setup on eBay’s side.
-        |
-        */
+         |----------------------------------------------------------------------
+         | Marketplace Deletion Verification Token
+         |----------------------------------------------------------------------
+         |
+         | Shared token used to verify the endpoint during eBay setup.
+         |
+         */
         'token' => env('EBAY_MARKETPLACE_DELETION_VERIFICATION_TOKEN', null),
 
         /*
-        |----------------------------------------------------------------------
-        | Marketplace Deletion Endpoint URL
-        |----------------------------------------------------------------------
-        |
-        | Absolute public URL of your marketplace account deletion endpoint.
-        |
-        | This value is used during eBay’s endpoint challenge validation and
-        | must exactly match the endpoint URL registered in the eBay Developer
-        | Portal, otherwise the challenge verification will fail.
-        |
-        | If left null, the package may fall back to generating the endpoint
-        | URL from the named route, for example via:
-        |
-        | route('ebay-sdk.marketplace.deletion', absolute: true)
-        |
-        | Using an explicit value is recommended when your application runs
-        | behind proxies, load balancers, tunnels, or a non-trivial APP_URL
-        | setup.
-        |
-        */
+         |----------------------------------------------------------------------
+         | Marketplace Deletion Endpoint URL
+         |----------------------------------------------------------------------
+         |
+         | Use the exact public URL registered with eBay. If unset, the SDK
+         | generates the URL from the ebay-sdk.marketplace.deletion route.
+         |
+         */
         'endpoint' => env('EBAY_MARKETPLACE_DELETION_ENDPOINT', null),
 
         /*
-        |----------------------------------------------------------------------
-        | Public Key Cache TTL
-        |----------------------------------------------------------------------
-        |
-        | Number of seconds the retrieved eBay notification public keys should
-        | remain cached locally.
-        |
-        | These keys are used to verify signed marketplace account deletion
-        | notifications before the payload is accepted and processed.
-        |
-        */
+         |----------------------------------------------------------------------
+         | Public Key Cache TTL
+         |----------------------------------------------------------------------
+         |
+         | Cache duration in seconds for notification verification keys.
+         |
+         */
         'public_key_cache_ttl' => 3600,
     ],
 
     'webhook' => [
         /*
          |----------------------------------------------------------------------
-         | Enable Webhook Notification Routes
+         | Webhook Route
          |----------------------------------------------------------------------
          |
-         | Controls whether the package should register its default webhook
-         | endpoint. Disable this if you prefer to define a custom route.
+         | Register the built-in endpoint for eBay notifications.
          |
          */
         'routes' => false,
@@ -179,8 +172,7 @@ return [
          | Webhook Token
          |----------------------------------------------------------------------
          |
-         | Shared secret for validating incoming eBay notifications. The token
-         | should be part of the webhook URL and helps prevent spoofed requests.
+         | Shared secret in the webhook URL. Leave empty to skip token checks.
          |
          */
         'token' => env('EBAY_WEBHOOK_TOKEN', ''),
@@ -190,8 +182,7 @@ return [
          | Asynchronous Processing
          |----------------------------------------------------------------------
          |
-         | When enabled, incoming notifications are validated and then queued
-         | for background processing instead of being handled synchronously.
+         | Queue incoming notifications for background processing.
          |
          */
         'async' => false,
@@ -201,8 +192,7 @@ return [
          | Queue Name
          |----------------------------------------------------------------------
          |
-         | Defines which queue should be used when asynchronous processing
-         | is enabled. This allows separation from other job pipelines.
+         | Queue for asynchronous webhook jobs.
          |
          */
         'queue' => 'default',
@@ -213,70 +203,59 @@ return [
      | Authorization Code Grant Scopes (User Token)
      |--------------------------------------------------------------------------
      |
-     | The desired OAuth scopes requested during the authorization code flow.
-     | These scopes determine what actions the signed-in user authorizes
-     | your application to perform on their behalf.
-     |
-     | Available Scopes as of 2025/12/16:
+     | Scopes requested when a user authorizes your application.
+     | Enable only the permissions your application needs.
      |
      | api_scope
-     |     -> View public data from eBay
+     |     -> View public data from eBay.
      | api_scope/commerce.feedback
-     |     -> Allows access to Feedback APIs.
+     |     -> Read and manage feedback.
      | api_scope/commerce.identity.readonly
-     |     -> View a user's basic information, such as username or business
-     |        account details, from their eBay member account
+     |     -> View basic account details.
      | api_scope/commerce.message
-     |     -> Allows access to eBay Message APIs.
+     |     -> Access eBay messages.
      | api_scope/commerce.notification.subscription
-     |     -> View and manage your event notification subscriptions
+     |     -> View and manage your event notification subscriptions.
      | api_scope/commerce.notification.subscription.readonly
-     |     -> View your event notification subscriptions
+     |     -> View your event notification subscriptions.
      | api_scope/commerce.shipping
-     |     -> View and manage shipping information
+     |     -> View and manage shipping information.
      | api_scope/commerce.vero
-     |     -> Allows access to APIs that are related to eBay's Verified Rights
-     |        Owner (VeRO) program.
+     |     -> Access the Verified Rights Owner (VeRO) program.
      | api_scope/sell.account
-     |     -> View and manage your account settings
+     |     -> View and manage your account settings.
      | api_scope/sell.account.readonly
-     |     -> View your account settings
+     |     -> View your account settings.
      | api_scope/sell.analytics.readonly
-     |     -> View your selling analytics data, such as performance reports
+     |     -> View your selling analytics data, such as performance reports.
      | api_scope/sell.finances
-     |     -> View and manage your payment and order information to display this
-     |        information to you and allow you to initiate refunds using the
-     |        third party application
+     |     -> View payment and order details and initiate refunds.
      | api_scope/sell.fulfillment
-     |     -> View and manage your order fulfillments
+     |     -> View and manage your order fulfillments.
      | api_scope/sell.fulfillment.readonly
-     |     -> View your order fulfillments
+     |     -> View your order fulfillments.
      | api_scope/sell.inventory
-     |     -> View and manage your inventory and offers
+     |     -> View and manage your inventory and offers.
      | api_scope/sell.inventory.mapping
-     |     -> Enables applications to manage and enhance inventory listings
-     |        through the Inventory Mapping Public API.
+     |     -> Manage inventory listing mappings.
      | api_scope/sell.inventory.readonly
-     |     -> View your inventory and offers
+     |     -> View your inventory and offers.
      | api_scope/sell.marketing
-     |     -> View and manage your eBay marketing activities, such as ad
-     |        campaigns and listing promotions
+     |     -> View and manage campaigns and promotions.
      | api_scope/sell.marketing.readonly
-     |     -> View your eBay marketing activities, such as ad campaigns and
-     |        listing promotions
+     |     -> View campaigns and promotions.
      | api_scope/sell.payment.dispute
-     |     -> View and manage disputes and related details (including payment
-     |        and order information)
+     |     -> View and manage payment disputes.
      | api_scope/sell.reputation
      |     -> View and manage your reputation data, such as feedback.
      | api_scope/sell.reputation.readonly
      |     -> View your reputation data, such as feedback.
      | api_scope/sell.stores
-     |     -> View and manage eBay stores
+     |     -> View and manage eBay stores.
      | api_scope/sell.stores.readonly
-     |     -> View eBay stores
+     |     -> View eBay stores.
      | scope/sell.edelivery
-     |     -> Allows access to eDelivery International Shipping APIs.
+     |     -> Access eDelivery International Shipping.
      |
      */
     'authorization_scopes' => [
@@ -312,15 +291,13 @@ return [
      | Client Credentials Grant Scopes (Application Token)
      |--------------------------------------------------------------------------
      |
-     | The desired OAuth scopes used for the client credentials flow. This
-     | creates an application access token (no user context).
-     |
-     | Available Scopes as of 2025/12/16:
+     | Default scopes for application tokens without a signed-in user.
+     | Some requests select a resource-specific scope automatically.
      |
      | api_scope
-     |     -> View public data from eBay
+     |     -> View public data from eBay.
      | api_scope/commerce.feedback.readonly
-     |     -> Allows readonly access to Feedback APIs.
+     |     -> View feedback.
      |
      */
     'credential_scopes' => [

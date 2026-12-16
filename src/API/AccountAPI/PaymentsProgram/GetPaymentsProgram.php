@@ -17,10 +17,10 @@ class GetPaymentsProgram implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
-    public const PATH = '/sell/account/v1/payments_program/{marketplaceId}/{paymentsProgramType}';
+    public const PATH = '/sell/account/v1/payments_program/{marketplace_id}/{payments_program_type}';
 
     /**
      * Create a new instance.

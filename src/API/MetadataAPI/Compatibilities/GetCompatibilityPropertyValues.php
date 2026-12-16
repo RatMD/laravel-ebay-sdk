@@ -15,7 +15,7 @@ class GetCompatibilityPropertyValues implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/metadata/v1/compatibilities/get_compatibility_property_values';
@@ -63,5 +63,13 @@ class GetCompatibilityPropertyValues implements BaseAPIRequest
     public function body(): array
     {
         return $this->payload;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

@@ -16,7 +16,7 @@ class SearchByImage implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/buy/browse/v1/item_summary/search_by_image';
@@ -100,5 +100,13 @@ class SearchByImage implements BaseAPIRequest
     public function body(): array
     {
         return ['image' => $this->base64Image];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

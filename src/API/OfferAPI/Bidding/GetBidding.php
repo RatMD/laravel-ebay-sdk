@@ -15,10 +15,10 @@ class GetBidding implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
-    public const PATH = '/buy/marketing/v1_beta/bidding/{itemId}';
+    public const PATH = '/buy/offer/v1_beta/bidding/{itemId}';
 
     /**
      * Create a new instance.

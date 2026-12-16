@@ -15,7 +15,7 @@ class BulkDeleteAdsByListingId implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/ad_campaign/{campaignId}/bulk_delete_ads_by_listing_id';

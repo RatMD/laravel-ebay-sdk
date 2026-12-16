@@ -7,6 +7,7 @@ namespace Rat\eBaySDK\Notifications;
  * shopping cart is about to end. This event has a TimeLeft property that defines
  * the 'ending soon' threshold value.
  *
+ * @deprecated Scheduled for decommissioning on 2027-01-11.
  * @see https://developer.ebay.com/devzone/xml/docs/reference/ebay/types/NotificationEventTypeCodeType.html
  */
 class ShoppingCartItemEndingSoon

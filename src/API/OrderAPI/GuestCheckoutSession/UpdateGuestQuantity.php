@@ -4,6 +4,7 @@ namespace Rat\eBaySDK\API\OrderAPI\GuestCheckoutSession;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
+use Rat\eBaySDK\Enums\ApiHost;
 use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
@@ -15,10 +16,10 @@ class UpdateGuestQuantity implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
-    public const PATH = '/uy/order/v2/guest_checkout_session/{checkoutSessionId}/update_quantity';
+    public const PATH = '/buy/order/v2/guest_checkout_session/{checkoutSessionId}/update_quantity';
 
     /**
      * Create a new instance.
@@ -40,11 +41,7 @@ class UpdateGuestQuantity implements BaseAPIRequest
      */
     public function base(string $environment): ?string
     {
-        if ($environment === 'production') {
-            return 'https://apix.ebay.com';
-        } else {
-            return 'https://apix.sandbox.ebay.com';
-        }
+        return ApiHost::CHECKOUT->url($environment);
     }
 
     /**
@@ -88,5 +85,13 @@ class UpdateGuestQuantity implements BaseAPIRequest
     public function body(): array
     {
         return $this->payload;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

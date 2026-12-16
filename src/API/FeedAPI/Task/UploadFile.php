@@ -16,7 +16,7 @@ class UploadFile implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/feed/v1/task/{taskId}/upload_file';

@@ -12,15 +12,15 @@ use Rat\eBaySDK\Enums\PaymentsProgramType;
  * GET /payments_program/{marketplace_id}/{payments_program_type}/onboarding
  * @see https://developer.ebay.com/api-docs/sell/account/resources/payments_program/onboarding/methods/getPaymentsProgramOnboarding
  */
-class GetPaymentsProgram implements BaseAPIRequest
+class GetPaymentsProgramOnboarding implements BaseAPIRequest
 {
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
-    public const PATH = '/sell/account/v1/payments_program/{marketplaceId}/{paymentsProgramType}/onboarding';
+    public const PATH = '/sell/account/v1/payments_program/{marketplace_id}/{payments_program_type}/onboarding';
 
     /**
      * Create a new instance.

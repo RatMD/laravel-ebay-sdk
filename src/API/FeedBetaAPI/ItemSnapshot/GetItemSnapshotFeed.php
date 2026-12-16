@@ -15,7 +15,7 @@ class GetItemSnapshotFeed implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/buy/feed/v1_beta/item_snapshot';
@@ -68,8 +68,17 @@ class GetItemSnapshotFeed implements BaseAPIRequest
     public function headers(): array
     {
         return [
+            'Accept'                    => 'application/json,text/tab-separated-values',
             'X-EBAY-C-MARKETPLACE-ID'   => $this->marketplaceId,
             'Range'                     => $this->range
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

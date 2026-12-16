@@ -8,14 +8,14 @@ use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
  * PUT /return_policy/{returnPolicyId}
- * @see hhttps://developer.ebay.com/api-docs/sell/account/resources/return_policy/methods/updateReturnPolicy
+ * @see https://developer.ebay.com/api-docs/sell/account/resources/return_policy/methods/updateReturnPolicy
  */
 class UpdateReturnPolicy implements BaseAPIRequest
 {
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/account/v1/return_policy/{returnPolicyId}';
@@ -53,5 +53,13 @@ class UpdateReturnPolicy implements BaseAPIRequest
     public function params(): array
     {
         return ['returnPolicyId' => $this->returnPolicyId];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function body(): array
+    {
+        return $this->payload;
     }
 }

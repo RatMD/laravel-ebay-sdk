@@ -8,6 +8,7 @@ use Rat\eBaySDK\Support\XMLBody;
 
 /**
  * SetShippingDiscountProfiles
+ * @deprecated Scheduled for decommissioning on 2027-01-19.
  * @see https://developer.ebay.com/devzone/xml/docs/Reference/eBay/SetShippingDiscountProfiles.html
  */
 class SetShippingDiscountProfiles implements TraditionalAPIRequest

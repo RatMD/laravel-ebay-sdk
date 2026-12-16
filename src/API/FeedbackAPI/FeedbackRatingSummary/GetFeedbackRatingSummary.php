@@ -3,6 +3,7 @@
 namespace Rat\eBaySDK\API\FeedbackAPI\FeedbackRatingSummary;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
+use Rat\eBaySDK\Concerns\OptionalApplicationToken;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
 use Rat\eBaySDK\Enums\HTTPMethod;
 use Rat\eBaySDK\Support\FilterQuery;
@@ -13,10 +14,12 @@ use Rat\eBaySDK\Support\FilterQuery;
  */
 class GetFeedbackRatingSummary implements BaseAPIRequest
 {
-    use CommonMethods;
+    use CommonMethods, OptionalApplicationToken {
+        OptionalApplicationToken::requiresCredentialsToken insteadof CommonMethods;
+    }
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/feedback/v1/feedback_rating_summary';

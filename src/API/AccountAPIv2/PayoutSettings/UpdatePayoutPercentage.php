@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Rat\eBaySDK\API\AccountAPIv2\RateTable;
+namespace Rat\eBaySDK\API\AccountAPIv2\PayoutSettings;
 
 use Illuminate\Support\Facades\Validator;
 use Rat\eBaySDK\Concerns\CommonMethods;
@@ -16,7 +16,7 @@ class UpdatePayoutPercentage implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/account/v2/payout_settings/update_percentage';

@@ -4,6 +4,7 @@ namespace Rat\eBaySDK\API\FinancesAPI\Transaction;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
+use Rat\eBaySDK\Enums\ApiHost;
 use Rat\eBaySDK\Enums\HTTPMethod;
 use Rat\eBaySDK\Support\FilterQuery;
 
@@ -16,10 +17,10 @@ class GetTransactions implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
-    public const PATH = '/sell/account/v1/transaction';
+    public const PATH = '/sell/finances/v1/transaction';
 
     /**
      * Create a new instance.
@@ -75,5 +76,13 @@ class GetTransactions implements BaseAPIRequest
         return [
             'X-EBAY-C-MARKETPLACE-ID'   => $this->marketplaceId
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function base(string $environment): ?string
+    {
+        return ApiHost::SECURE->url($environment);
     }
 }

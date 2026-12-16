@@ -186,9 +186,9 @@ enum Condition: string
     case PRE_OWNED_FAIR = 'PRE_OWNED_FAIR';
 
     /**
-     *
+     * Convert an eBay condition ID to the corresponding enum case.
      * @param string|int $code
-     * @return null|ConditionEnum
+     * @return null|self
      */
     static public function convertFromCode(string|int $code): ?self
     {
@@ -214,10 +214,10 @@ enum Condition: string
     }
 
     /**
-     *
+     * Alias for convertFromCode() retained for backward compatibility.
      * @deprecated Use convertFromCode instead.
      * @param string|int $code
-     * @return null|ConditionEnum
+     * @return null|self
      */
     static public function convertCode(string|int $code): ?self
     {
@@ -225,7 +225,7 @@ enum Condition: string
     }
 
     /**
-     *
+     * Convert a condition enum case or its string value to an eBay condition ID.
      * @param string|self $value
      * @return null|integer
      */

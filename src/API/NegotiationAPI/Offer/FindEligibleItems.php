@@ -15,18 +15,20 @@ class FindEligibleItems implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/negotiation/v1/find_eligible_items';
 
     /**
      * Create a new instance.
+     * @param string $marketplaceId
      * @param int $limit
      * @param int $offset
      * @return void
      */
     public function __construct(
+        public readonly string $marketplaceId,
         public readonly int $limit = 10,
         public readonly int $offset = 0,
     ) { }
@@ -56,5 +58,13 @@ class FindEligibleItems implements BaseAPIRequest
             'limit'             => $this->limit,
             'offset'            => $this->offset
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function headers(): array
+    {
+        return ['X-EBAY-C-MARKETPLACE-ID' => $this->marketplaceId];
     }
 }

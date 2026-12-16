@@ -15,14 +15,14 @@ class GetNegativeKeywords implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/negative_keyword';
 
     /**
      * Create a new instance.
-     * @param string $adGroupIds
+     * @param null|string $adGroupIds
      * @param null|string $campaignIds
      * @param null|string $negativeKeywordStatus
      * @param int $limit

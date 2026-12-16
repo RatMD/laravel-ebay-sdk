@@ -15,7 +15,7 @@ class GetItemAspectsForCategory implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/taxonomy/v1/category_tree/{categoryTreeId}/get_item_aspects_for_category';
@@ -65,5 +65,13 @@ class GetItemAspectsForCategory implements BaseAPIRequest
         return [
             'category_id'   => $this->categoryId,
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

@@ -15,7 +15,7 @@ class GetHandlingTimes implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/metadata/v1/shipping/marketplace/{marketplaceId}/get_handling_times';
@@ -53,5 +53,13 @@ class GetHandlingTimes implements BaseAPIRequest
         return [
             'marketplaceId' => $this->marketplaceId
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

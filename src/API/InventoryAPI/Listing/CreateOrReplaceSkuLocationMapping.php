@@ -16,7 +16,7 @@ class CreateOrReplaceSkuLocationMapping implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/inventory/v1/listing/{listingId}/sku/{sku}/locations';
@@ -55,10 +55,9 @@ class CreateOrReplaceSkuLocationMapping implements BaseAPIRequest
      */
     public function params(): array
     {
-        $sku = str_replace('#', '%23', $this->sku);
         return [
             'listingId' => $this->listingId,
-            'sku'       => $sku,
+            'sku'       => $this->sku,
         ];
     }
 

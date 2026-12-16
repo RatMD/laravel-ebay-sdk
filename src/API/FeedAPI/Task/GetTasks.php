@@ -9,14 +9,14 @@ use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
  * GET /task
- * @see hhttps://developer.ebay.com/api-docs/sell/feed/resources/task/methods/getTasks
+ * @see https://developer.ebay.com/api-docs/sell/feed/resources/task/methods/getTasks
  */
 class GetTasks implements BaseAPIRequest
 {
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/feed/v1/task';
@@ -24,6 +24,9 @@ class GetTasks implements BaseAPIRequest
     /**
      * Create a new instance.
      * @param string $feedType
+     * @param null|string $scheduleId
+     * @param int $lookBackDays
+     * @param null|string $dateRange
      * @param int $limit
      * @param int $offset
      * @return void
@@ -75,7 +78,7 @@ class GetTasks implements BaseAPIRequest
     {
         Validator::make($this->query(), [
             'feed_type' => ['required'],
-            'limit'     => ['required', 'min:1', 'max:500']
+            'limit'     => ['required', 'integer', 'min:1', 'max:500']
         ])->validate();
     }
 }

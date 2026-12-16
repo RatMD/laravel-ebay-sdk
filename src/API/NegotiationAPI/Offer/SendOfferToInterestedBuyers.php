@@ -15,7 +15,7 @@ class SendOfferToInterestedBuyers implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/negotiation/v1/send_offer_to_interested_buyers';

@@ -8,6 +8,7 @@ use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
  * GET /item_group
+ * @deprecated Scheduled for decommissioning on 2027-05-17.
  * @see https://developer.ebay.com/api-docs/buy/feed/resources/item_group/methods/getItemGroupFeed
  */
 class GetItemGroupFeed implements BaseAPIRequest
@@ -15,7 +16,7 @@ class GetItemGroupFeed implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/buy/feed/v1_beta/item_group';
@@ -71,8 +72,17 @@ class GetItemGroupFeed implements BaseAPIRequest
     public function headers(): array
     {
         return [
+            'Accept'                    => 'application/json,text/tab-separated-values',
             'X-EBAY-C-MARKETPLACE-ID'   => $this->marketplaceId,
             'Range'                     => $this->range
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

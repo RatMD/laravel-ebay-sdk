@@ -15,7 +15,7 @@ class DeleteDestination implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/notification/v1/destination/{destinationId}';
@@ -51,5 +51,13 @@ class DeleteDestination implements BaseAPIRequest
     public function params(): array
     {
         return ['destinationId' => $this->destinationId];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

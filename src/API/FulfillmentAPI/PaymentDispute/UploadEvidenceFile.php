@@ -4,6 +4,7 @@ namespace Rat\eBaySDK\API\FulfillmentAPI\PaymentDispute;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
+use Rat\eBaySDK\Enums\ApiHost;
 use Rat\eBaySDK\Enums\HTTPMethod;
 use Rat\eBaySDK\Support\MultipartBody;
 
@@ -16,7 +17,7 @@ class UploadEvidenceFile implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/fulfillment/v1/payment_dispute/{paymentDisputeId}/upload_evidence_file';
@@ -39,11 +40,7 @@ class UploadEvidenceFile implements BaseAPIRequest
      */
     public function base(string $environment): ?string
     {
-        if ($environment === 'production') {
-            return 'https://apiz.ebay.com';
-        } else {
-            return 'https://apiz.sandbox.ebay.com';
-        }
+        return ApiHost::SECURE->url($environment);
     }
 
     /**

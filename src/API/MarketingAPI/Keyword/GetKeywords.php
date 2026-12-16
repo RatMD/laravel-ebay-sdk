@@ -15,7 +15,7 @@ class GetKeywords implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/ad_campaign/{campaignId}/keyword';
@@ -23,7 +23,7 @@ class GetKeywords implements BaseAPIRequest
     /**
      * Create a new instance.
      * @param string $campaignId
-     * @param null|string $adGroupId
+     * @param null|string|array $adGroupId
      * @param null|string $keywordStatus
      * @param int $limit
      * @param int $offset
@@ -31,7 +31,7 @@ class GetKeywords implements BaseAPIRequest
      */
     public function __construct(
         public readonly string $campaignId,
-        public readonly ?string $adGroupId = null,
+        public readonly null|string|array $adGroupId = null,
         public readonly ?string $keywordStatus = null,
         public readonly int $limit = 10,
         public readonly int $offset = 0,
@@ -69,7 +69,7 @@ class GetKeywords implements BaseAPIRequest
     public function query(): array
     {
         return [
-            'ad_group_id'       => $this->adGroupId,
+            'ad_group_ids'       => $this->adGroupId,
             'keyword_status'    => $this->keywordStatus,
             'limit'             => $this->limit,
             'offset'            => $this->offset,

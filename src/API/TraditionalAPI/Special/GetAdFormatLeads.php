@@ -4,10 +4,12 @@ namespace Rat\eBaySDK\API\TraditionalAPI\Special;
 
 use Rat\eBaySDK\Concerns\CommonTraditions;
 use Rat\eBaySDK\Contracts\TraditionalAPIRequest;
+use Rat\eBaySDK\Exceptions\DecommissionedException;
 use Rat\eBaySDK\Support\XMLBody;
 
 /**
  * GetAdFormatLeads
+ * @deprecated Decommissioned on 2026-09-21.
  * @see https://developer.ebay.com/devzone/xml/docs/Reference/eBay/GetAdFormatLeads.html
  */
 class GetAdFormatLeads implements TraditionalAPIRequest
@@ -21,7 +23,9 @@ class GetAdFormatLeads implements TraditionalAPIRequest
      */
     public function __construct(
         public readonly null|array|string $payload = null,
-    ) { }
+    ) {
+        throw new DecommissionedException('GetAdFormatLeads was decommissioned on 2026-09-21.');
+    }
 
     /**
      * @inheritdoc

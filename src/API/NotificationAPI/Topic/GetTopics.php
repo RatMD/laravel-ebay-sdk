@@ -8,14 +8,14 @@ use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
  * GET /topic
- * @see https://developer.ebay.com/api-docs/sell/notification/resources/topic/methods/getTopic
+ * @see https://developer.ebay.com/api-docs/sell/notification/resources/topic/methods/getTopics
  */
 class GetTopics implements BaseAPIRequest
 {
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/notification/v1/topic';
@@ -56,5 +56,13 @@ class GetTopics implements BaseAPIRequest
             'continuation_token'    => $this->continuationToken,
             'limit'                 => $this->limit
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

@@ -16,7 +16,7 @@ class Search implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/catalog/v1_beta/product_summary/search';
@@ -31,6 +31,7 @@ class Search implements BaseAPIRequest
      * @param null|string $fieldGroups
      * @param null|int $limit
      * @param null|int $offset
+     * @param null|string $marketplaceId
      * @return void
      */
     public function __construct(
@@ -42,6 +43,7 @@ class Search implements BaseAPIRequest
         public readonly null|string $fieldGroups = null,
         public readonly null|int $limit = 50,
         public readonly null|int $offset = 0,
+        public readonly ?string $marketplaceId = null,
     ) { }
 
     /**
@@ -75,5 +77,13 @@ class Search implements BaseAPIRequest
             'limit'         => $this->limit,
             'offset'        => $this->offset,
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function headers(): array
+    {
+        return ['X-EBAY-C-MARKETPLACE-ID' => $this->marketplaceId];
     }
 }

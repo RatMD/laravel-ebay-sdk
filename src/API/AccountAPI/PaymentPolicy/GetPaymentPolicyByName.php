@@ -16,7 +16,7 @@ class GetPaymentPolicyByName implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/account/v1/payment_policy/get_by_policy_name';

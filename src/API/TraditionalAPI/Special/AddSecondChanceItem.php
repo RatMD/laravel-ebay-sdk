@@ -4,10 +4,12 @@ namespace Rat\eBaySDK\API\TraditionalAPI\Special;
 
 use Rat\eBaySDK\Concerns\CommonTraditions;
 use Rat\eBaySDK\Contracts\TraditionalAPIRequest;
+use Rat\eBaySDK\Exceptions\DecommissionedException;
 use Rat\eBaySDK\Support\XMLBody;
 
 /**
  * AddSecondChanceItem
+ * @deprecated Scheduled for decommissioning on 2027-06-30.
  * @see https://developer.ebay.com/devzone/xml/docs/Reference/eBay/AddSecondChanceItem.html
  */
 class AddSecondChanceItem implements TraditionalAPIRequest
@@ -21,7 +23,11 @@ class AddSecondChanceItem implements TraditionalAPIRequest
      */
     public function __construct(
         public readonly null|array|string $payload = null,
-    ) { }
+    ) {
+        if (gmdate('Y-m-d') >= '2027-06-30') {
+            throw new DecommissionedException('AddSecondChanceItem was decommissioned on 2027-06-30.');
+        }
+    }
 
     /**
      * @inheritdoc

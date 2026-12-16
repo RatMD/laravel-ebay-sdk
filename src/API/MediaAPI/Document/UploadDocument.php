@@ -4,6 +4,7 @@ namespace Rat\eBaySDK\API\MediaAPI\Document;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
+use Rat\eBaySDK\Enums\ApiHost;
 use Rat\eBaySDK\Enums\HTTPMethod;
 use Rat\eBaySDK\Support\MultipartBody;
 
@@ -16,7 +17,7 @@ class UploadDocument implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/media/v1_beta/document/{documentId}/upload';
@@ -25,7 +26,7 @@ class UploadDocument implements BaseAPIRequest
      * Create a new instance.
      * @param string $documentId
      * @param string $documentPath
-     * @param string $fileName
+     * @param null|string $fileName
      * @return void
      */
     public function __construct(
@@ -39,11 +40,7 @@ class UploadDocument implements BaseAPIRequest
      */
     public function base(string $environment): ?string
     {
-        if ($environment === 'production') {
-            return 'https://apim.ebay.com';
-        } else {
-            return 'https://apim.sandbox.ebay.com';
-        }
+        return ApiHost::DEFAULT->url($environment);
     }
 
     /**

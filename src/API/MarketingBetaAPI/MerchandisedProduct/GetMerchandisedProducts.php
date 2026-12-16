@@ -16,7 +16,7 @@ class GetMerchandisedProducts implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/buy/marketing/v1_beta/merchandised_product';
@@ -27,6 +27,7 @@ class GetMerchandisedProducts implements BaseAPIRequest
      * @param string $categoryId
      * @param null|string|FilterQuery $aspectFilter
      * @param null|int $limit
+     * @param null|string $marketplaceId
      * @return void
      */
     public function __construct(
@@ -34,6 +35,7 @@ class GetMerchandisedProducts implements BaseAPIRequest
         public readonly string $categoryId,
         public readonly null|string|FilterQuery $aspectFilter = null,
         public readonly null|int $limit = 8,
+        public readonly ?string $marketplaceId = null,
     ) { }
 
     /**
@@ -63,5 +65,21 @@ class GetMerchandisedProducts implements BaseAPIRequest
             'aspect_filter' => $this->aspectFilter,
             'limit'         => $this->limit,
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function headers(): array
+    {
+        return ['X-EBAY-C-MARKETPLACE-ID' => $this->marketplaceId];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

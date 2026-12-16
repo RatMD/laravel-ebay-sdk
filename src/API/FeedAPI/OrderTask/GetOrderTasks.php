@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Rat\eBaySDK\API\FeedAPI\CustomerServiceMetricTask;
+namespace Rat\eBaySDK\API\FeedAPI\OrderTask;
 
 use Illuminate\Support\Facades\Validator;
 use Rat\eBaySDK\Concerns\CommonMethods;
@@ -16,7 +16,7 @@ class GetOrderTasks implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/feed/v1/order_task';
@@ -78,7 +78,7 @@ class GetOrderTasks implements BaseAPIRequest
     {
         Validator::make($this->query(), [
             'feed_type' => ['required'],
-            'limit'     => ['required', 'min:1', 'max:500']
+            'limit'     => ['required', 'integer', 'min:1', 'max:500']
         ])->validate();
     }
 }

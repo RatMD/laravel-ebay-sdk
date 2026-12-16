@@ -2,6 +2,8 @@
 
 namespace Rat\eBaySDK\Context;
 
+use Rat\eBaySDK\Abstracts\SyncListingsHandler;
+
 class SyncListingsContext
 {
     /**
@@ -10,7 +12,7 @@ class SyncListingsContext
      * @param string $to
      * @param int $limit
      * @param string $interval
-     * @param string $handler
+     * @param class-string<SyncListingsHandler> $handler
      * @param string $cacheKey
      * @param string $queue
      * @param array $payload

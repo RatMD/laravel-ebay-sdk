@@ -25,4 +25,13 @@ class SyncOrdersService
         private readonly Client $client,
     ) {
     }
+
+    /**
+     * Get the configured client.
+     * @return Client 
+     */
+    public function getClient(): Client
+    {
+        return $this->client;
+    }
 }

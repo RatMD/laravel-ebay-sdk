@@ -15,7 +15,7 @@ class GetCompatibilityProperties implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/taxonomy/v1/category_tree/{categoryTreeId}/get_compatibility_properties';
@@ -65,5 +65,13 @@ class GetCompatibilityProperties implements BaseAPIRequest
         return [
             'category_id'   => $this->categoryId,
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

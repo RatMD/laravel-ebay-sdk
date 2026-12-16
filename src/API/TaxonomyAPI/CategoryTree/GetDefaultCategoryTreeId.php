@@ -15,7 +15,7 @@ class GetDefaultCategoryTreeId implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/taxonomy/v1/get_default_category_tree_id';
@@ -53,5 +53,13 @@ class GetDefaultCategoryTreeId implements BaseAPIRequest
         return [
             'marketplace_id'    => $this->marketplaceId,
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

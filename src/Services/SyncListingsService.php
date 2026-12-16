@@ -44,7 +44,7 @@ class SyncListingsService
 
     /**
      *
-     * @var string
+     * @var class-string<SyncListingsHandler>|null
      */
     private ?string $handler = null;
 
@@ -162,11 +162,14 @@ class SyncListingsService
 
     /**
      *
-     * @param class-string<T> $handler
+     * @param class-string<SyncListingsHandler> $handler
      * @return self
      */
     public function handler(string $handler): self
     {
+        if (!is_subclass_of($handler, SyncListingsHandler::class) || !(new \ReflectionClass($handler))->isInstantiable()) {
+            throw new InvalidArgumentException('Expected a SyncListingsHandler subclass.');
+        }
         $this->handler = $handler;
         return $this;
     }
@@ -218,7 +221,9 @@ class SyncListingsService
         $windowTo = $windowFrom->modify($this->interval);
         $windowTo = $windowTo > $this->to ? $this->to : $windowTo;
 
-        /** @var SyncListingsHandler $handler */
+        if (!$this->handler) {
+            throw new InvalidArgumentException('A handler class-string is required.');
+        }
         $handler = app($this->handler);
         $page = $checkpoint['page'];
         $total = 1;

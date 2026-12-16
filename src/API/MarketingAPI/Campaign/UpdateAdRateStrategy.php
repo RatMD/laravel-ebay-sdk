@@ -15,7 +15,7 @@ class UpdateAdRateStrategy implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/ad_campaign/{campaignId}/update_ad_rate_strategy';

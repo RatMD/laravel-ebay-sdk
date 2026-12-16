@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
+use Rat\eBaySDK\Enums\ApiHost;
 use Rat\eBaySDK\Enums\DocumentType;
 use Rat\eBaySDK\Enums\HTTPMethod;
 use Rat\eBaySDK\Enums\Language;
@@ -19,7 +20,7 @@ class CreateDocumentFromUrl implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/media/v1_beta/document/create_document_from_url';
@@ -38,11 +39,7 @@ class CreateDocumentFromUrl implements BaseAPIRequest
      */
     public function base(string $environment): ?string
     {
-        if ($environment === 'production') {
-            return 'https://apim.ebay.com';
-        } else {
-            return 'https://apim.sandbox.ebay.com';
-        }
+        return ApiHost::DEFAULT->url($environment);
     }
 
     /**
@@ -74,7 +71,7 @@ class CreateDocumentFromUrl implements BaseAPIRequest
      */
     public function validate(): void
     {
-        Validator::make($this->query(), [
+        Validator::make($this->payload, [
             'documentType'  => ['required', Rule::Enum(DocumentType::class)],
             'documentUrl'   => ['required'],
             'languages'     => ['required', 'array', 'min:1'],

@@ -16,7 +16,7 @@ class GetInventoryLocations implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/inventory/v1/location';
@@ -65,7 +65,7 @@ class GetInventoryLocations implements BaseAPIRequest
     public function validate(): void
     {
         Validator::make($this->query(), [
-            'limit' => ['required', 'min:1', 'max:100']
+            'limit' => ['required', 'integer', 'min:1', 'max:100']
         ])->validate();
     }
 }

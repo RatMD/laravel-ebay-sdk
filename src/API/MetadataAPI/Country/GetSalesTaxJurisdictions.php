@@ -16,7 +16,7 @@ class GetSalesTaxJurisdictions implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/metadata/v1/country/{countryCode}/sales_tax_jurisdiction';
@@ -54,5 +54,13 @@ class GetSalesTaxJurisdictions implements BaseAPIRequest
         return [
             'countryCode'   => $this->countryCode
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

@@ -4,6 +4,7 @@ namespace Rat\eBaySDK\API\OrderAPI\GuestPurchaseOrder;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
+use Rat\eBaySDK\Enums\ApiHost;
 use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
@@ -15,10 +16,10 @@ class GetGuestPurchaseOrder implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
-    public const PATH = '/uy/order/v2/guest_purchase_order/{purchaseOrderId}';
+    public const PATH = '/buy/order/v2/guest_purchase_order/{purchaseOrderId}';
 
     /**
      * Create a new instance.
@@ -66,5 +67,21 @@ class GetGuestPurchaseOrder implements BaseAPIRequest
             'X-EBAY-C-ENDUSERCTX'       => $this->endUserCtx,
             'X-EBAY-C-MARKETPLACE-ID'   => $this->marketplaceId
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function base(string $environment): ?string
+    {
+        return ApiHost::DEFAULT->url($environment);
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

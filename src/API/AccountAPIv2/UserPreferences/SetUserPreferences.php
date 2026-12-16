@@ -15,7 +15,7 @@ class SetUserPreferences implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/account/v2/user_preferences';

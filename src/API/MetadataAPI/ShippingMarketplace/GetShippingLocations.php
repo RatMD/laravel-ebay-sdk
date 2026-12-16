@@ -15,7 +15,7 @@ class GetShippingLocations implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/metadata/v1/shipping/marketplace/{marketplaceId}/get_shipping_locations';
@@ -53,5 +53,13 @@ class GetShippingLocations implements BaseAPIRequest
         return [
             'marketplaceId' => $this->marketplaceId
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

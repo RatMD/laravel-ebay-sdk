@@ -15,7 +15,7 @@ class GetAdsByInventoryReference implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/ad_campaign/{campaignId}/get_ads_by_inventory_reference';
@@ -64,7 +64,7 @@ class GetAdsByInventoryReference implements BaseAPIRequest
     {
         return [
             'inventory_reference_type'  => $this->inventoryReferenceType,
-            'inventory_reference_td'    => $this->inventoryReferenceId,
+            'inventory_reference_id'    => $this->inventoryReferenceId,
         ];
     }
 }

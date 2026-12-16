@@ -15,7 +15,7 @@ class CreateDestination implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/notification/v1/destination';
@@ -51,5 +51,13 @@ class CreateDestination implements BaseAPIRequest
     public function body(): array
     {
         return $this->payload;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

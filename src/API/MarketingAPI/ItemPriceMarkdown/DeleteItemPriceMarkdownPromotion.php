@@ -15,7 +15,7 @@ class DeleteItemPriceMarkdownPromotion implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/item_price_markdown/{promotionId}';

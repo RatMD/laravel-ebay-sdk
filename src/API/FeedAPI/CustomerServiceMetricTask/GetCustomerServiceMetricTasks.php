@@ -16,7 +16,7 @@ class GetCustomerServiceMetricTasks implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/feed/v1/customer_service_metric_task';
@@ -75,7 +75,7 @@ class GetCustomerServiceMetricTasks implements BaseAPIRequest
     {
         Validator::make($this->query(), [
             'feed_type' => ['required'],
-            'limit'     => ['required', 'min:1', 'max:500']
+            'limit'     => ['required', 'integer', 'min:1', 'max:500']
         ])->validate();
     }
 }

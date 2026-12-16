@@ -15,7 +15,7 @@ class GetFiles implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/buy/feed/v1/file';
@@ -78,5 +78,13 @@ class GetFiles implements BaseAPIRequest
     public function headers(): array
     {
         return ['X-EBAY-C-MARKETPLACE-ID' => $this->marketplaceId];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

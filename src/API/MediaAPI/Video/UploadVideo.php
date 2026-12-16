@@ -2,10 +2,11 @@
 
 namespace Rat\eBaySDK\API\MediaAPI\Video;
 
+use GuzzleHttp\Psr7\Utils;
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
+use Rat\eBaySDK\Enums\ApiHost;
 use Rat\eBaySDK\Enums\HTTPMethod;
-use Rat\eBaySDK\Support\MultipartBody;
 
 /**
  * POST /video/{videoId}/upload
@@ -16,7 +17,7 @@ class UploadVideo implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/media/v1_beta/video/{videoId}/upload';
@@ -25,13 +26,15 @@ class UploadVideo implements BaseAPIRequest
      * Create a new instance.
      * @param string $videoId
      * @param string $videoPath
-     * @param string $fileName
+     * @param null|string $fileName Unused for binary uploads.
+     * @param null|string $contentRange
      * @return void
      */
     public function __construct(
         public readonly string $videoId,
         public readonly string $videoPath,
         public readonly ?string $fileName = null,
+        public readonly ?string $contentRange = null,
     ) { }
 
     /**
@@ -39,11 +42,7 @@ class UploadVideo implements BaseAPIRequest
      */
     public function base(string $environment): ?string
     {
-        if ($environment === 'production') {
-            return 'https://apim.ebay.com';
-        } else {
-            return 'https://apim.sandbox.ebay.com';
-        }
+        return ApiHost::MEDIA->url($environment);
     }
 
     /**
@@ -73,14 +72,19 @@ class UploadVideo implements BaseAPIRequest
     /**
      * @inheritdoc
      */
-    public function body(): MultipartBody
+    public function body(): mixed
     {
-        return new MultipartBody([
-            [
-                'name'     => 'video',
-                'contents' => fopen($this->videoPath, 'rb'),
-                'filename' => $this->fileName ?? basename($this->videoPath),
-            ],
-        ]);
+        return Utils::tryFopen($this->videoPath, 'rb');
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function headers(): array
+    {
+        return [
+            'Content-Type'  => 'application/octet-stream',
+            'Content-Range' => $this->contentRange,
+        ];
     }
 }

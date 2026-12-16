@@ -10,12 +10,12 @@ use Rat\eBaySDK\Enums\HTTPMethod;
  * GET /feed_type
  * @see https://developer.ebay.com/api-docs/buy/feed/v1/resources/feed_type/methods/getFeedTypes
  */
-class GetFeedType implements BaseAPIRequest
+class GetFeedTypes implements BaseAPIRequest
 {
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/buy/feed/v1/feed_type';
@@ -62,5 +62,13 @@ class GetFeedType implements BaseAPIRequest
             'limit'                 => $this->limit,
             'continuation_token'    => $this->continuationToken,
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

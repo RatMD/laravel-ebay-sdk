@@ -15,7 +15,7 @@ class GetCategoryTree implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/taxonomy/v1/category_tree/{categoryTreeId}';
@@ -67,5 +67,13 @@ class GetCategoryTree implements BaseAPIRequest
         } else {
             return [];
         }
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

@@ -4,6 +4,7 @@ namespace Rat\eBaySDK\API\IdentityAPI\User;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
+use Rat\eBaySDK\Enums\ApiHost;
 use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
@@ -15,10 +16,10 @@ class GetUser implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
-    public const PATH = '/commerce/identity/v1/user/';
+    public const PATH = '/commerce/identity/v1/user';
 
     /**
      * Create a new instance.
@@ -31,11 +32,7 @@ class GetUser implements BaseAPIRequest
      */
     public function base(string $environment): ?string
     {
-        if ($environment === 'production') {
-            return 'https://apiz.ebay.com';
-        } else {
-            return 'https://apiz.sandbox.ebay.com';
-        }
+        return ApiHost::SECURE->url($environment);
     }
 
     /**

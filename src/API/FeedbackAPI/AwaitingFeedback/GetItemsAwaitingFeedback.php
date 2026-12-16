@@ -16,7 +16,7 @@ class GetItemsAwaitingFeedback implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/feedback/v1/awaiting_feedback';

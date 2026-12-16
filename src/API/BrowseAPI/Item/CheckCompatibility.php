@@ -15,7 +15,7 @@ class CheckCompatibility implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/buy/browse/v1/item/{itemId}/check_compatibility';
@@ -71,5 +71,13 @@ class CheckCompatibility implements BaseAPIRequest
     public function body(): array
     {
         return $this->payload;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

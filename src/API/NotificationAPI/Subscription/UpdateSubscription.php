@@ -3,6 +3,7 @@
 namespace Rat\eBaySDK\API\NotificationAPI\Subscription;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
+use Rat\eBaySDK\Concerns\OptionalApplicationToken;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
 use Rat\eBaySDK\Enums\HTTPMethod;
 
@@ -12,10 +13,12 @@ use Rat\eBaySDK\Enums\HTTPMethod;
  */
 class UpdateSubscription implements BaseAPIRequest
 {
-    use CommonMethods;
+    use CommonMethods, OptionalApplicationToken {
+        OptionalApplicationToken::requiresCredentialsToken insteadof CommonMethods;
+    }
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/notification/v1/subscription/{subscriptionId}';

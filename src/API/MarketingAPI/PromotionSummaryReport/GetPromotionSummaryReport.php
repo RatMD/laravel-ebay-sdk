@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Rat\eBaySDK\API\MarketingAPI\PromotionReport;
+namespace Rat\eBaySDK\API\MarketingAPI\PromotionSummaryReport;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
@@ -15,7 +15,7 @@ class GetPromotionSummaryReport implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/promotion_summary_report';

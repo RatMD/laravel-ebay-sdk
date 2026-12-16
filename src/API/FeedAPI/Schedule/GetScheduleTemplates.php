@@ -9,14 +9,14 @@ use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
  * GET /schedule_template
- * @see https://developer.ebay.com/api-docs/sell/feed/resources/schedule/methods/getScheduleTemplates
+ * @see https://developer.ebay.com/api-docs/sell/feed/resources/schedule_template/methods/getScheduleTemplates
  */
 class GetScheduleTemplates implements BaseAPIRequest
 {
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/feed/v1/schedule_template';
@@ -69,7 +69,7 @@ class GetScheduleTemplates implements BaseAPIRequest
     {
         Validator::make($this->query(), [
             'feed_type' => ['required'],
-            'limit'     => ['required', 'min:1', 'max:500']
+            'limit'     => ['required', 'integer', 'min:1', 'max:500']
         ])->validate();
     }
 }

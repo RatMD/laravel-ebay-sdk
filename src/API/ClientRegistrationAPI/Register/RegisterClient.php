@@ -4,6 +4,7 @@ namespace Rat\eBaySDK\API\ClientRegistrationAPI\Register;
 
 use Rat\eBaySDK\Concerns\CommonMethods;
 use Rat\eBaySDK\Contracts\BaseAPIRequest;
+use Rat\eBaySDK\Enums\ApiHost;
 use Rat\eBaySDK\Enums\HTTPMethod;
 
 /**
@@ -15,7 +16,7 @@ class RegisterClient implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/developer/registration/v1/client/register';
@@ -23,10 +24,14 @@ class RegisterClient implements BaseAPIRequest
     /**
      * Create a new instance.
      * @param array $payload
+     * @param string|array $certificate
+     * @param null|string|array $privateKey
      * @return void
      */
     public function __construct(
         public readonly array $payload,
+        #[\SensitiveParameter] public readonly string|array $certificate,
+        #[\SensitiveParameter] public readonly null|string|array $privateKey = null,
     ) { }
 
     /**
@@ -34,11 +39,7 @@ class RegisterClient implements BaseAPIRequest
      */
     public function base(string $environment): ?string
     {
-        if ($environment === 'production') {
-            return 'https://tppz.ebay.com';
-        } else {
-            return 'https://tppz.sandbox.ebay.com';
-        }
+        return ApiHost::REGISTRATION->url($environment);
     }
 
     /**

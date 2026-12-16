@@ -9,6 +9,7 @@ use Rat\eBaySDK\Exceptions\DecommissionedException;
 
 /**
  * POST /ad_campaign/setup_quick_campaign
+ * @deprecated Decommissioned on 2026-03-31.
  * @see https://developer.ebay.com/api-docs/sell/marketing/resources/campaign/methods/setupQuickCampaign
  */
 class SetupQuickCampaign implements BaseAPIRequest
@@ -16,7 +17,7 @@ class SetupQuickCampaign implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/ad_campaign/setup_quick_campaign';

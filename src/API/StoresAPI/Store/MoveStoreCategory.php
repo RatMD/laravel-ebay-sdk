@@ -16,7 +16,7 @@ class MoveStoreCategory implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/stores/v1/store/categories/move_category';
@@ -59,7 +59,7 @@ class MoveStoreCategory implements BaseAPIRequest
      */
     public function validate(): void
     {
-        Validator::make($this->query(), [
+        Validator::make($this->payload, [
             'categoryId'                    => ['required'],
             'destinationParentCategoryId'   => ['required'],
         ])->validate();

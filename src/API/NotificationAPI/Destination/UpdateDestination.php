@@ -15,7 +15,7 @@ class UpdateDestination implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/commerce/notification/v1/destination/{destinationId}';
@@ -36,7 +36,7 @@ class UpdateDestination implements BaseAPIRequest
      */
     public function method(): HTTPMethod
     {
-        return HTTPMethod::POST;
+        return HTTPMethod::PUT;
     }
 
     /**
@@ -61,5 +61,13 @@ class UpdateDestination implements BaseAPIRequest
     public function body(): array
     {
         return $this->payload;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

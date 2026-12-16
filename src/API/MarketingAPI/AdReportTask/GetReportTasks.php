@@ -15,14 +15,14 @@ class GetReportTasks implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/ad_report_task';
 
     /**
      * Create a new instance.
-     * @param string $reportTaskStatuses
+     * @param null|string $reportTaskStatuses
      * @param int $limit
      * @param int $offset
      * @return void

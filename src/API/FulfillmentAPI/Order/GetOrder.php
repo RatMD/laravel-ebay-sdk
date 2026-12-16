@@ -15,7 +15,7 @@ class GetOrder implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/fulfillment/v1/order/{orderId}';

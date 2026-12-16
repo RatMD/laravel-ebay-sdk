@@ -69,9 +69,29 @@ $client->setRefreshToken($refreshToken);
 $response = $client->execute(new GetInventoryItem('MyCustomSKU'));
 ```
 
+## Authentication and request handling
+
+Application-only requests select client credentials automatically. For feedback reads
+and notification subscriptions, call `useApplicationToken()` on the request to select application
+data. User requests still require a refresh token with the appropriate scopes.
+Client registration accepts a client certificate and an optional separate TLS private key.
+
+For [signed eBay requests](https://developer.ebay.com/develop/guides/sell/digital-signatures-for-apis),
+configure `EBAY_SIGNATURE_KEY` (public key as JWE) and `EBAY_PRIVATE_KEY` (base64 PKCS#8 or PEM)
+from Key Management for the current environment. Use Sodium for Ed25519 or OpenSSL for RSA.
+Keep both values out of source control. Republish or merge the signing section if your
+application uses a published configuration. Leave both unset for unsigned requests.
+
+Pass raw identifiers to request constructors. The client encodes path segments.
+Use `ok()` for HTTP status and `successful()`, `partiallyFailed()` or `throw()` for API results.
+Trading payloads support `@attributes` and `@value` on XML elements. Supply `DetailLevel`
+explicitly where needed. GetSellerList defaults to ReturnAll.
+
 ## Testing
 
-To run the test suite, you first need to provide your eBay Sandbox credentials. So, create an 
+Run `php vendor/bin/pest tests/Unit` offline without eBay credentials.
+
+To run the feature tests, you first need to provide your eBay Sandbox credentials. So, create an
 `.env.testing` file in the package root directory with the following details:
 
 ```ini
@@ -85,7 +105,7 @@ EBAY_CACHING=false
 EBAY_DEBUG=true
 EBAY_LOCALE='<Your-Language>'
 
-EBAY_COMPATIBILITY_LEVEL=1395
+EBAY_COMPATIBILITY_LEVEL=1489
 EBAY_SITE_ID=16
 ```
 

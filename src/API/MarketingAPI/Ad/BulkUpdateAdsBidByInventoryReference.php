@@ -15,7 +15,7 @@ class BulkUpdateAdsBidByInventoryReference implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/ad_campaign/{campaignId}/bulk_update_ads_bid_by_inventory_reference';

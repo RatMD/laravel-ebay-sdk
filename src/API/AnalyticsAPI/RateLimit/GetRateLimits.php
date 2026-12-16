@@ -15,7 +15,7 @@ class GetRateLimits implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/developer/analytics/v1_beta/rate_limit';
@@ -56,5 +56,13 @@ class GetRateLimits implements BaseAPIRequest
             'api_name'      => $this->apiName,
             'api_context'   => $this->apiContext,
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

@@ -15,7 +15,7 @@ class GetMinimumListingPricePolicies implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/metadata/v1/marketplace/{marketplaceId}/get_minimum_listing_price_policies';
@@ -53,5 +53,13 @@ class GetMinimumListingPricePolicies implements BaseAPIRequest
         return [
             'marketplaceId' => $this->marketplaceId
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }

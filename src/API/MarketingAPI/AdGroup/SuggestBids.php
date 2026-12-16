@@ -15,7 +15,7 @@ class SuggestBids implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/marketing/v1/ad_campaign/{campaignId}/ad_group/{adGroupId}/suggest_bids';

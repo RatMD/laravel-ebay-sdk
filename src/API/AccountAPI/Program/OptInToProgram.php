@@ -16,7 +16,7 @@ class OptInToProgram implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/sell/account/v1/program/opt_in';

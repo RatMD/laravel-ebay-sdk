@@ -16,7 +16,7 @@ class GetMerchandisedProducts implements BaseAPIRequest
     use CommonMethods;
 
     /**
-     * API Ressource Path
+     * API Resource Path
      * @var string
      */
     public const PATH = '/buy/marketing/v1/merchandised_product';
@@ -63,5 +63,13 @@ class GetMerchandisedProducts implements BaseAPIRequest
             'aspect_filter' => $this->aspectFilter,
             'limit'         => $this->limit,
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function requiresCredentialsToken(): bool
+    {
+        return true;
     }
 }
