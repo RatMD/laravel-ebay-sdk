@@ -11,7 +11,7 @@
 # eBay SDK for Laravel
 
 > [!CAUTION]
-> This is an **work-in-progress** eBay SDK in an alpha stage. Not all APIs have been fully tested 
+> This is a **work-in-progress** eBay SDK in beta. Not all APIs have been fully tested
 > or can be tested due to user, marketplace, country restrictions, or sandbox limitations.
 > While the SDK should be usable, breaking changes may occur at any time, including minor releases.
 
@@ -19,10 +19,11 @@ A Laravel SDK for integrating with eBay APIs, featuring OAuth authentication, we
 event handling, and practical utilities for common workflows. The SDK supports both Modern REST APIs 
 and Traditional (XML/SOAP) eBay APIs and is designed to evolve alongside eBay’s platform.
 
-- [Documentation Page](https://ebay-sdk.rat.md)
-- [OAuth Authorize with eBay](https://ebay-sdk.rat.md/guide/authorize.html)
-- [Receive eBay Platform Notifications](https://ebay-sdk.rat.md/guide/webhook.html)
-- [Handle Marketplace Account Deletions](https://ebay-sdk.rat.md/guide/marketplace.html)
+- [Documentation Page](https://docs.rat.md/laravel-ebay-sdk/)
+- [GitHub Pages mirror](https://ratmd.github.io/laravel-ebay-sdk/)
+- [OAuth Authorize with eBay](https://docs.rat.md/laravel-ebay-sdk/guide/authorize.html)
+- [Receive eBay Platform Notifications](https://docs.rat.md/laravel-ebay-sdk/guide/webhook.html)
+- [Handle Marketplace Account Deletions](https://docs.rat.md/laravel-ebay-sdk/guide/marketplace.html)
 
 ## Features
 
@@ -40,7 +41,7 @@ and Traditional (XML/SOAP) eBay APIs and is designed to evolve alongside eBay’
 > [!TIP]
 > We strongly recommend a task-scheduling enabled and queue-based Laravel setup to handle
 > performance-intensive processes and, most importantly, to process eBay webhook notifications
-> in a compliant and reliable manner (See [Configuration](https://ebay-sdk.rat.md/guide/configuration#webhook-configuration)).
+> in a compliant and reliable manner (See [Configuration](https://docs.rat.md/laravel-ebay-sdk/guide/configuration.html#webhook-configuration)).
 
 ## Installation
 
@@ -58,7 +59,7 @@ php artisan vendor:publish --tag="ebay-sdk-config"
 
 ## Basic Usage
 
-[Visit the Documentation Page for more details](https://ebay-sdk.rat.md/guide/start.html#basic-usage)
+[Visit the Documentation Page for more details](https://docs.rat.md/laravel-ebay-sdk/guide/start.html#basic-usage)
 
 ```php
 use Rat\eBaySDK\API\InventoryAPI\InventoryItem\GetInventoryItem;
@@ -149,8 +150,8 @@ Once the refresh token is available, you can run the tests using:
 
 ## Changelog
 
-We provide an aggregated list of eBay API changes on our [documentation page](https://ebay-sdk.rat.md/changelog/overview.html)
-as well as via [RSS feeds](https://ebay-sdk.rat.md/changelog/feeds.html).
+We provide an aggregated list of eBay API changes on our [documentation page](https://docs.rat.md/laravel-ebay-sdk/changelog/overview.html)
+as well as via [RSS feeds](https://docs.rat.md/laravel-ebay-sdk/changelog/feeds.html).
 
 For changes specific to this Laravel package, please refer to the [CHANGELOG](CHANGELOG.md).
 

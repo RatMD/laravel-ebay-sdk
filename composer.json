@@ -9,7 +9,7 @@
         "sdk",
         "http-client"
     ],
-    "homepage": "https://ebay-sdk.rat.md",
+    "homepage": "https://docs.rat.md/laravel-ebay-sdk",
     "license": "MIT",
     "authors": [
         {

@@ -108,6 +108,17 @@ rat.md/laravel-ebay-sdk / Changelog
 - Add: Add `successful()`, `failed()`, `partiallyFailed()` and `throw()` for HTTP, Trading and bulk results.
 - Add: Expose the configured client through `SyncOrdersService::getClient()`.
 - Add: Add offline tests for request discovery, serialization, validation, authentication, signing and responses.
+- Add: Package documentation with a migration guide and API retirement dates in `docs/`.
+- Add: Use Fur cards with soft buttons for the developer guides on the documentation homepage.
+- Add: Link to Packagist from the documentation header and footer with the Laravel icon.
+- Update: Build VitePress and publish the documentation to GitHub Pages with `vitepress.yml`.
+- Update: Keep the main Reference and Changelog sidebar groups open and collapse their subgroups by default.
+- Update: Show the three Laravel packages and a single All projects link in the project menu.
+- Update: Reorder the Guide sidebar and move the upgrade guide to the end of the section.
+- Update: Apply eBay brand colours and match the rat.select homepage heading typography.
+- Update: Redesign the documentation homepage and share branded social links between the header and footer.
+- Update: Use the Laravel favicon for browser tabs, Apple touch icons and web app shortcuts.
+- Update: Use the rat.md VitePress theme with a softer Laravel red and rat.md yellow for the SDK documentation.
 - Update: Centralize sandbox and production URLs in `ApiHost`.
 - Update: Select application tokens for Browse, Buy Feed, Buy Marketing, Charity, Deal and guest checkout requests.
 - Update: Select application tokens for Key Management, Metadata, Taxonomy, Translation and VeRO requests.
@@ -159,6 +170,7 @@ rat.md/laravel-ebay-sdk / Changelog
 - Update: Deprecate Trading `VerifyRelistItem` and throw `DecommissionedException` from 2027-06-30.
 - Update: Deprecate Trading `EndFixedPriceItem` and throw `DecommissionedException` from 2027-06-30.
 - Update: Deprecate Trading `EndItems` and throw `DecommissionedException` from 2027-06-30.
+- Fix: Load API release notes and sidebar links by default in local documentation builds.
 - Fix: Correct the handler class-string on `SyncListingsService`, `SyncListingsJob` and `SyncListingsContext`.
 - Fix: Read the correct developer ID and cached credentials in `AuthorizeCommand`.
 - Fix: Correct the Condition return types and Environment constructor documentation.
@@ -194,6 +206,7 @@ rat.md/laravel-ebay-sdk / Changelog
 - Fix: Correct resource comments, HTTP method summaries and constructor annotations.
 - Fix: Correct documentation links for return policies, tasks, topics and product compatibility.
 - Fix: Correct the schedule template and listing recommendation documentation links.
+- Remove: Drop the separate server deployment, domain redirect and deployment guide.
 - Remove: Remove the trailing slash from the IdentityAPI `GetUser` path.
 - Remove: Remove manual SKU escaping from InventoryAPI requests.
 - Remove: Remove the bearer header and embedded OAuth credentials from Trading requests.
