@@ -1,10 +1,19 @@
-import { defineConfig } from 'vitepress';
+import { defineConfig, type HeadConfig } from 'vitepress';
 import { createRatConfig } from '@rat.md/vitepress-theme/config';
 import composer from '../composer.json' with { type: 'json' };
 import API from "../docs/changelog/release_notes/[api].paths.js";
 
 const base = process.env.DOCS_BASE || '/laravel-ebay-sdk/';
 const canonical = new URL(process.env.DOCS_CANONICAL || process.env.DOCS_SITE_URL || 'https://docs.rat.md/laravel-ebay-sdk/');
+
+const analytics: HeadConfig[] = process.env.NODE_ENV === 'production' ? [
+    ['script', {
+        defer: 'defer',
+        src: 'https://sys.pytes.net/script.js',
+        'data-website-id': '4919e1a6-ff21-4f34-b878-014aa91fad01',
+        'data-domains': 'docs.rat.md,ratmd.github.io',
+    }],
+] : [];
 
 const theme = createRatConfig({
     project: 'laravel-ebay-sdk',
@@ -316,14 +325,7 @@ export default defineConfig({
     },
     head: [
         ...(theme.head ?? []),
-        [
-            'script',
-            {
-                defer: 'defer',
-                src: 'https://analytics.pytes.net/script.js',
-                'data-website-id': '4919e1a6-ff21-4f34-b878-014aa91fad01'
-            }
-        ],
+        ...analytics,
         [
             'link',
             {
