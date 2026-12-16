@@ -155,9 +155,9 @@ as well as via [RSS feeds](https://docs.rat.md/laravel-ebay-sdk/changelog/feeds.
 
 For changes specific to this Laravel package, please refer to the [CHANGELOG](CHANGELOG.md).
 
-## License
-Published under MIT License \
-Copyright © 2024 - 2026 Sam @ rat.md
+## Copyright & License
 
-This software is not an official eBay product and is not associated with, sponsored by, or endorsed 
-by eBay Inc.
+Published under the [MIT License](LICENSE.md). \
+Copyright © 2026 Sam <sam@rat.md> (https://rat.md)
+
+rat.md is an open-source initiative by pytesNET.
