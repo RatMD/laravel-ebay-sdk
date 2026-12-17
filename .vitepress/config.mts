@@ -38,13 +38,13 @@ const theme = createRatConfig({
             id: 'laravel-easybill-sdk',
             label: 'Laravel easybill SDK',
             description: 'Manage customers, invoices and documents with the easybill API.',
-            href: 'https://rat.md/projects/laravel-easybill-sdk',
+            href: '/laravel-easybill-sdk/',
         },
         {
             id: 'laravel-translatable',
             label: 'Laravel Translatable',
             description: 'Translate Eloquent models using a shared translations table.',
-            href: 'https://rat.md/projects/laravel-translatable',
+            href: '/laravel-translatable/',
         },
     ],
     // Theme 0.1.1 injects the global catalog and a root link on subpaths.
@@ -55,6 +55,10 @@ const theme = createRatConfig({
         transform(source, id) {
             if (!id.endsWith('/@rat.md/vitepress-theme/theme/components/DocsHeader.vue')) return;
             return source
+                // Sibling sites share an origin, but each has its own VitePress router and base.
+                .replace('withBase(project.href)', 'project.href')
+                .replace('<SiteHeaderSelector v-if="selector" v-bind="selector" />',
+                    '<div class="vp-raw contents"><SiteHeaderSelector v-if="selector" v-bind="selector" /></div>')
                 .replace(/void fetch\('\/projects\.json'\)[\s\S]*?\.catch\(\(\) => \{\}\);/, '')
                 .replace(/^ +\.\.\.\(root !== .*'All documentation'.*$/m, '');
         },
