@@ -175,6 +175,6 @@ For changes specific to this Laravel package, please refer to the [CHANGELOG](CH
 ## Copyright & License
 
 Published under the [MIT License](LICENSE.md). \
-Copyright © 2026 Sam <sam@rat.md> (https://rat.md)
+Copyright © 2024 - 2026 Sam <sam@rat.md> (https://rat.md)
 
 rat.md is an open-source initiative by pytesNET.
