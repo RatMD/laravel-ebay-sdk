@@ -8,7 +8,8 @@
 
 ---
 
-# eBay SDK for Laravel
+A RAT eBay SDK for Laravel
+==========================
 
 > [!CAUTION]
 > This is a **work-in-progress** eBay SDK in beta. Not all APIs have been fully tested
@@ -147,6 +148,22 @@ Once the refresh token is available, you can run the tests using:
 ```sh
 ./vendor/bin/pest
 ```
+
+## Documentation
+
+Read the [Getting Started guide](docs/guide/start.md) or browse the [method reference](docs/reference/overview.md).
+Run the VitePress site locally from the package root.
+
+```sh
+npm ci
+npm run dev
+```
+
+Use `npm run build` to generate the static site in `.vitepress/dist` and `npm run preview`
+to check it under `/laravel-ebay-sdk/`. Or simple visit
+
+- the [Documentation Page](https://docs.rat.md/laravel-ebay-sdk) or
+- the [GitHub Pages](https://ratmd.github.io/laravel-ebay-sdk) mirror.
 
 ## Changelog
 
