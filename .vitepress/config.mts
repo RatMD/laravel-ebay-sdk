@@ -311,7 +311,32 @@ export default defineConfig({
     transformHead(ctx) {
         if (ctx.page === '404.md') return [];
         const path = ctx.page.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '.html');
-        return [['link', { rel: 'canonical', href: new URL(path, canonical).href }]];
+        const url = new URL(path, canonical).href;
+        const { siteData, pageData } = ctx;
+        const title = pageData.title && pageData.title !== siteData.title
+            ? `${pageData.title} | ${siteData.title}`
+            : siteData.title;
+        const description = pageData.description || siteData.description;
+        const image = new URL('social/laravel-ebay-sdk-', canonical).href;
+        const alt = `${siteData.title} — ${composer.name}`;
+        return [
+            ['link', { rel: 'canonical', href: url }],
+            ['meta', { property: 'og:type', content: 'website' }],
+            ['meta', { property: 'og:site_name', content: siteData.title }],
+            ['meta', { property: 'og:title', content: title }],
+            ['meta', { property: 'og:description', content: description }],
+            ['meta', { property: 'og:url', content: url }],
+            ['meta', { property: 'og:image', content: `${image}og-1200x630.jpg` }],
+            ['meta', { property: 'og:image:type', content: 'image/jpeg' }],
+            ['meta', { property: 'og:image:width', content: '1200' }],
+            ['meta', { property: 'og:image:height', content: '630' }],
+            ['meta', { property: 'og:image:alt', content: alt }],
+            ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+            ['meta', { name: 'twitter:title', content: title }],
+            ['meta', { name: 'twitter:description', content: description }],
+            ['meta', { name: 'twitter:image', content: `${image}twitter-1200x600.jpg` }],
+            ['meta', { name: 'twitter:image:alt', content: alt }],
+        ];
     },
     transformPageData(pageData) {
         const section = pageData.relativePath.split('/')[0];
